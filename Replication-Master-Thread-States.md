@@ -6,4 +6,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[Query Cache Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Query-Cache-Thread-States) | 下一篇：[Replication Slave I O Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Replication-Slave-I-O-Thread-States)
