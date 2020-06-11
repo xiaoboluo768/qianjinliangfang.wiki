@@ -12,3 +12,7 @@
 #### 2.9. LOG
 #### 2.10. BUFFER POOL AND MEMORY
 #### 2.11. ROW OPERATIONS
+
+------
+
+上一篇：[Event Scheduler Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Event-Scheduler-Thread-States) | 下一篇：[启用 InnoDB Monitor 定期输出]()
