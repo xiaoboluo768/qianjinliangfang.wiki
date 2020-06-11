@@ -13,4 +13,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[Replication Slave I O Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Replication-Slave-I-O-Thread-States) | 下一篇：[Replication Slave Connection Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Replication-Slave-Connection-Thread-States)
