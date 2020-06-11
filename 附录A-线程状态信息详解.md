@@ -37,10 +37,10 @@ Command: Query
   * mysqladmin processlist 命令
   * Performance Schema threads 表
 
-###[ 1. 线程的Command值](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/%E7%BA%BF%E7%A8%8B%E7%9A%84Command%E5%80%BC)
+### [ 1. 线程的Command值](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/%E7%BA%BF%E7%A8%8B%E7%9A%84Command%E5%80%BC)
 ### [2. 普通线程state状态](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/%E6%99%AE%E9%80%9A%E7%BA%BF%E7%A8%8Bstate%E7%8A%B6%E6%80%81)
 ### [3. Query Cache Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Query-Cache-Thread-States)
-###[ 4. Replication Master Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Replication-Master-Thread-States)
+### [ 4. Replication Master Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Replication-Master-Thread-States)
 ### [5. Replication Slave I/O Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Replication-Slave-I-O-Thread-States)
 ### [6. Replication Slave SQL Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Replication-Slave-SQL-Thread-States)
 ### [7. Replication Slave Connection Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Replication-Slave-Connection-Thread-States)
