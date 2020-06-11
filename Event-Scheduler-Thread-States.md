@@ -7,4 +7,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[Replication Slave Connection Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Replication-Slave-Connection-Thread-States) | 下一篇：[附录B show engine innodb status详解目录](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/%E9%99%84%E5%BD%95B-show-engine-innodb-status%E8%AF%A6%E8%A7%A3)
