@@ -29,3 +29,7 @@
 * Statistics：线程正在生成server状态信息
 * Table Dump：线程正在将表内容发送到从库
 * Time：当前未使用
+
+------
+
+上一篇：[附录A 线程状态信息详解目录](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/%E9%99%84%E5%BD%95A-%E7%BA%BF%E7%A8%8B%E7%8A%B6%E6%80%81%E4%BF%A1%E6%81%AF%E8%AF%A6%E8%A7%A3) | 下一篇：[普通线程state状态](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/%E6%99%AE%E9%80%9A%E7%BA%BF%E7%A8%8Bstate%E7%8A%B6%E6%80%81)
