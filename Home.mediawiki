@@ -1,10 +1,10 @@
 ## 附录A 线程状态信息详解
 
-### 1. 线程的Command值有如下值
-### 2. 普通线程状态
-### 3. Query Cache Thread States
-### 4. Replication Master Thread States
-### 5. Replication Slave I/O Thread States
-### 6. Replication Slave SQL Thread States
-### 7. Replication Slave Connection Thread States
-### 8. Event Scheduler Thread States
+### 1\. 线程的Command值有如下值
+### 2\. 普通线程状态
+### 3\. Query Cache Thread States
+### 4\. Replication Master Thread States
+### 5\. Replication Slave I/O Thread States
+### 6\. Replication Slave SQL Thread States
+### 7\. Replication Slave Connection Thread States
+### 8\. Event Scheduler Thread States
