@@ -8,4 +8,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[普通线程state状态](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/%E6%99%AE%E9%80%9A%E7%BA%BF%E7%A8%8Bstate%E7%8A%B6%E6%80%81) | 下一篇：[Replication Master Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Replication-Master-Thread-States)
