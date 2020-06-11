@@ -45,3 +45,7 @@ Command: Query
 ### [6. Replication Slave SQL Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Replication-Slave-SQL-Thread-States)
 ### [7. Replication Slave Connection Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Replication-Slave-Connection-Thread-States)
 ### [8. Event Scheduler Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Event-Scheduler-Thread-States)
+
+------
+
+上一篇：[千金良方附录根目录](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki) | 下一篇：[线程的Command值](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/%E7%BA%BF%E7%A8%8B%E7%9A%84Command%E5%80%BC)
