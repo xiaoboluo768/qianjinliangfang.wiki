@@ -4,3 +4,7 @@
   * Opening master dump table：此状态发生在打开主库dump表之后
   * Reading master dump table data："Opening master dump table"状态之后出现的状态，表示正在从主库dump表读取数据
   * Rebuilding the index on master dump table：“Reading master dump table data”状态之后出现的状态，表示正在重建主库dump表索引
+
+------
+
+上一篇：[]() | 下一篇：[]()
