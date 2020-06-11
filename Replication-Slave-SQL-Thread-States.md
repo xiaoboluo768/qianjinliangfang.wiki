@@ -10,3 +10,7 @@
   * Waiting for the next event in relay log：“Reading event from the relay log”状态之前的初始状态
   * Waiting until MASTER_DELAY seconds after master executed event：SQL线程已读取事件，但并没有进行应用，而是正在等待从库设置的延迟复制时间失效。此延迟时间使用CHANGE MASTER TO的MASTER_DELAY选项设置
 * SQL线程的Info列也可以显示语句的文本。这表示线程已经从中继日志中读取了一个事件，并从中提取了SQL语句，当前可能正在执行这个语句对应的事件。
+
+------
+
+上一篇：[]() | 下一篇：[]()
