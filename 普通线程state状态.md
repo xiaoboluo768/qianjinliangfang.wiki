@@ -93,3 +93,7 @@
     * Waiting for trigger metadata lock
   * Waiting on cond：线程正在等待条件变为true的通用状态。没有特定的状态信息可用
   * Writing to net：server正在向网络写入数据包。从MySQL 5.7.8之后叫做“Sending to client”
+
+------
+
+上一篇：[线程的Command值](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/%E7%BA%BF%E7%A8%8B%E7%9A%84Command%E5%80%BC) | 下一篇：[Query Cache Thread States](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Query-Cache-Thread-States)
