@@ -106,4 +106,4 @@ I/O sum[12158]:cur[6], unzip sum[0]:cur[0]
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[LOG](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/LOG) | 下一篇：[ROW OPERATIONS](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/ROW-OPERATIONS)
