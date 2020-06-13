@@ -77,4 +77,4 @@ Spin rounds per wait: 1.54 mutex, 19.10 RW-shared, 13.77 RW-excl
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[BACKGROUND THREAD](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/BACKGROUND-THREAD) | 下一篇：[LATEST FOREIGN KEY ERROR](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/LATEST-FOREIGN-KEY-ERROR)
