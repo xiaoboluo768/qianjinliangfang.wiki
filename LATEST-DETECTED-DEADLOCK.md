@@ -178,4 +178,4 @@ Record lock, heap no 2 PHYSICAL RECORD: n_fields 4; compact format; info bits 0
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[LATEST FOREIGN KEY ERROR](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/LATEST-FOREIGN-KEY-ERROR) | 下一篇：[TRANSACTIONS](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/TRANSACTIONS)
