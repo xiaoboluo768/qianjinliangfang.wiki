@@ -144,4 +144,4 @@ root@localhost : sbtest 07:12:52> explain format=tree select s1.id,s2.c,s3.pad f
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[]() | 下一篇：[explain 语法解析](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/explain-%E8%AF%AD%E6%B3%95%E8%A7%A3%E6%9E%90)
