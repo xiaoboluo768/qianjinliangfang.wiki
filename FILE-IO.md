@@ -38,4 +38,4 @@ Pending flushes (fsync) log: 0; buffer pool: 0  #log thread挂起的fsync()操�
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[TRANSACTIONS](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/TRANSACTIONS) | 下一篇：[INSERT BUFFER AND ADAPTIVE HASH INDEX](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/INSERT-BUFFER-AND-ADAPTIVE-HASH-INDEX)
