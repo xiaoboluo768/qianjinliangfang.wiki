@@ -96,4 +96,4 @@ Trx read view will not see trx with id >= 4E0110E8, sees < 4E0108EE
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[LATEST DETECTED DEADLOCK](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/LATEST-DETECTED-DEADLOCK) | 下一篇：[FILE I/O](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/FILE-IO)
