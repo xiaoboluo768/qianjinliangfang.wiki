@@ -15,4 +15,4 @@ srv_master_thread log flush and writes: 31160103
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[status头部](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/status%E5%A4%B4%E9%83%A8) | 下一篇：[SEMAPHORES](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/SEMAPHORES)
