@@ -21,4 +21,4 @@ Last checkpoint at  1351373900020
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[INSERT BUFFER AND ADAPTIVE HASH INDEX](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/INSERT-BUFFER-AND-ADAPTIVE-HASH-INDEX) | 下一篇：[BUFFER POOL AND MEMORY](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/BUFFER-POOL-AND-MEMORY)
