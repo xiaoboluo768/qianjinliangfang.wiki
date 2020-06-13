@@ -71,4 +71,4 @@ Message: /* select#1 */ select `test`.`t1`.`a` AS `a`,
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[Extra列值详解](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Extra%E5%88%97%E5%80%BC%E8%AF%A6%E8%A7%A3) | 结束
