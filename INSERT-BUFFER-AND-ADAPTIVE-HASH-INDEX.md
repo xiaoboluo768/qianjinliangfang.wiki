@@ -33,4 +33,4 @@ change buffer适用对象仍然是非唯一索引的辅助索引，因为没有u
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[FILE IO](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/FILE-IO) | 下一篇：[LOG](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/LOG)
