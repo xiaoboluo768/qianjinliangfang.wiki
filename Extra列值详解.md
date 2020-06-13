@@ -74,4 +74,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[type列值详解](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/type%E5%88%97%E5%80%BC%E8%AF%A6%E8%A7%A3) | 下一篇：[explain extended输出格式详解](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/explain-extended%E8%BE%93%E5%87%BA%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A3)
