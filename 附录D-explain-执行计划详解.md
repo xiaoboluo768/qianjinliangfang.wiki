@@ -15,6 +15,8 @@ root@localhost : sbtest 07:08:26> explain select s1.id,s2.c,s3.pad from sbtest1 
 +----+-------------+-------+------------+--------+---------------+---------+---------+--------------+-------+----------+--------------------------+
 3 rows in set, 1 warning (0.02 sec)
 
+
+
 # format=json
 root@localhost : sbtest 07:12:37> explain format=json select s1.id,s2.c,s3.pad from sbtest1 as s1 join sbtest2 as s2 on s1.id=s2.id join sbtest3 as s3 on s1.id=s3.id where s3.id <=10000;
 ......
@@ -118,6 +120,8 @@ root@localhost : sbtest 07:12:37> explain format=json select s1.id,s2.c,s3.pad f
 } |
 ......
 
+
+
 # format=tree
 root@localhost : sbtest 07:12:52> explain format=tree select s1.id,s2.c,s3.pad from sbtest1 as s1 join sbtest2 as s2 on s1.id=s2.id join sbtest3 as s3 on s1.id=s3.id where s3.id <=10000;
 ......
@@ -137,3 +141,7 @@ root@localhost : sbtest 07:12:52> explain format=tree select s1.id,s2.c,s3.pad f
 ##### [2.1.4. type列值详解](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/type%E5%88%97%E5%80%BC%E8%AF%A6%E8%A7%A3)
 ##### [2.1.5. Extra列值详解](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Extra%E5%88%97%E5%80%BC%E8%AF%A6%E8%A7%A3)
 ##### [2.1.6. explain extended输出格式详解](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/explain-extended%E8%BE%93%E5%87%BA%E6%A0%BC%E5%BC%8F%E8%AF%A6%E8%A7%A3)
+
+------
+
+上一篇：[]() | 下一篇：[]()
