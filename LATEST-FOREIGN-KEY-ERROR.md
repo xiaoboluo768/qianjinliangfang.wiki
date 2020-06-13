@@ -79,4 +79,4 @@ percona toolkit中的pt-fk-error-logger工具可以用表保存这些信息以�
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[SEMAPHORES](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/SEMAPHORES) | 下一篇：[LATEST DETECTED DEADLOCK](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/LATEST-DETECTED-DEADLOCK)
