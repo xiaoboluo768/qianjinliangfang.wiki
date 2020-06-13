@@ -10,4 +10,4 @@ Per second averages calculated from the last 24 seconds #第四行显示的是�
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[启用 InnoDB Monitor 定期输出](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/%E5%90%AF%E7%94%A8-InnoDB-Monitor-%E5%AE%9A%E6%9C%9F%E8%BE%93%E5%87%BA) | 下一篇：[BACKGROUND THREAD](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/BACKGROUND-THREAD)
