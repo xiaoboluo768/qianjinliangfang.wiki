@@ -7,4 +7,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[foreign_key_checks](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/foreign_key_checks) | 下一篇：[skip_grant_tables](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/skip_grant_tables)
