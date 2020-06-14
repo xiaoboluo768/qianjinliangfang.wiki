@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[sync_master_info](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sync_master_info) | 下一篇：[sync_relay_log_info](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sync_relay_log_info)
