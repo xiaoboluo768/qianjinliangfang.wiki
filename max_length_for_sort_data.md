@@ -9,4 +9,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[max_allowed_packet](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/max_allowed_packet) | 下一篇：[optimizer_switch](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/optimizer_switch)
