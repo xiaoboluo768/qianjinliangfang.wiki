@@ -4,4 +4,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[gtid_next](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/gtid_next) | 下一篇：[gtid_purged](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/gtid_purged)
