@@ -30,4 +30,4 @@ o SWAPS displays swap counts
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[Slave_open_temp_tables](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Slave_open_temp_tables) | 下一篇：[Locked_connects](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Locked_connects)
