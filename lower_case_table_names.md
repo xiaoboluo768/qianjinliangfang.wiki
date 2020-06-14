@@ -13,4 +13,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[max_user_connections](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/max_user_connections) | 下一篇：[foreign_key_checks](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/foreign_key_checks)
