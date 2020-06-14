@@ -10,4 +10,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_online_alter_log_max_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_online_alter_log_max_size) | 下一篇：[master_info_repository](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/master_info_repository)
