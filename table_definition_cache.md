@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[table_open_cache](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/table_open_cache) | 下一篇：[read_buffer_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/read_buffer_size)
