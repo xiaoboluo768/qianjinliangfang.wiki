@@ -4,4 +4,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_buffer_pool_instances](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_buffer_pool_instances) | 下一篇：[innodb_io_capacity](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_io_capacity)
