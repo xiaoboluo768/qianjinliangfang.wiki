@@ -9,4 +9,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_data_file_path](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_data_file_path) | 下一篇：[innodb_flush_log_at_trx_commit](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_flush_log_at_trx_commit)
