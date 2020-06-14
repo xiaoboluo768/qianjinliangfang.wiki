@@ -12,4 +12,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[Created_tmp_tables](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Created_tmp_tables) | 下一篇：[Aborted_connects](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Aborted_connects)
