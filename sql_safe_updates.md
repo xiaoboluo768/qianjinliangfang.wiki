@@ -11,4 +11,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[explicit_defaults_for_timestamp](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/explicit_defaults_for_timestamp) | 下一篇：[auto_increment_increment](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/auto_increment_increment)
