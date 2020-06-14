@@ -13,4 +13,6 @@ member-4：group_replication_member_weight = 40，server_uuid = dddd
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[performance_schema_consumer_global_instrumentation](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_consumer_global_instrumentation) | 
+
+下一篇：[group_replication_unreachable_majority_timeout](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/group_replication_unreachable_majority_timeout)
