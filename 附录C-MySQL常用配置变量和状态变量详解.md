@@ -1,30 +1,82 @@
 ## 附录C MySQL常用配置变量和状态变量详解
+* 本文档主要基于mysql 5.6.35和5.7.17版本编写，但在编写后期也加入了一些新版本特性相关的额参数：例如，MySQL 5.7.22以及8.0.x版本中的并行复制优化参数
+* 以下配置参数在整理的过程中，融合了5.6.35版本和5.7.17版本（即，同一个参数，多个版本之间如果有差异的，则整合到了一起）
+
 ### 1、MySQL关键配置参数
 #### 1.1. 基本设置
-##### 1.1.1. transaction_isolation
-##### 1.1.2. max_allowed_packet
-##### 1.1.3. max_length_for_sort_data
-##### 1.1.4. optimizer_switch
-##### 1.1.5. memlock
-##### 1.1.6. default_password_lifetime=0
-##### 1.1.7. old_passwords=0
+##### [1.1.1. transaction_isolation](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/transaction_isolation)
+##### [1.1.2. max_allowed_packet](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/max_allowed_packet)
+##### [1.1.3. max_length_for_sort_data](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/max_length_for_sort_data)
+##### [1.1.4. optimizer_switch](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/optimizer_switch)
+##### [1.1.5. memlock](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/memlock)
+##### [1.1.6. default_password_lifetime=0](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/default_password_lifetime)
+##### [1.1.7. old_passwords=0](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/old_passwords)
 ##### 1.1.8. group_concat_max_len=1024
+* 用于控制group_concat()函数能够连接的最大结果集字节长度
+  * 全局，会话，动态变量，整型值，默认值为1024字节，64位平台取值范围为：4~18446744073709551615字节
+
 ##### 1.1.9. default_storage_engine=innodb
+* 设置默认存储引擎。 此变量仅为永久表（base table）设置存储引擎。 要设置临时表的存储引擎，请设置default_tmp_storage_engine系统变量。
+  * 要查看哪些存储引擎可用，请使用SHOW ENGINES语句或查询INFORMATION_SCHEMA ENGINES表
+  * default_storage_engine配置参数优先于storage_engine使用，storage_engine配置参数已被弃用，并在MySQL 5.7.5中被删除
+  * 全局，会话，动态变量，枚举类型，默认值为innodb，有效值：使用 SHOW ENGINES语句或查询INFORMATION_SCHEMA ENGINES表的结果集
+
 ##### 1.1.10. default_tmp_storage_engine=innodb
+* 设置使用create temporary语句显式创建的临时表设置默认存储引擎。
+  * 全局，会话，动态变量，枚举类型，默认值为innodb，有效值：使用 SHOW ENGINES语句或查询INFORMATION_SCHEMA ENGINES表的结果集，该变量在5.6.3版本中引入
+
 ##### 1.1.11. internal_tmp_disk_storage_engine=innodb
-##### 1.1.12. explicit_defaults_for_timestamp=ON
+* 设置内部临时表使用的默认存储引擎，如：Using filesort，Using temporary等需要使用到磁盘临时表的场景时，内部创建的内部临时表的默认存储引擎。
+  * 全局变量，会话变量，枚举类型，有效值为MYISAM和INNODB，5.7.5引入，默认值在5.7.5中为myisam，在5.7.6及其之后的版本中为innodb。
+  * 注意：在internal_tmp_disk_storage_engine = INNODB下，如果内部临时表生成超过InnoDB行或列限制的查询结果集将返回Row size too large 或 Too many columns errors。 此时解决方法是将internal_tmp_disk_storage_engine设置为MYISAM。
+
+##### [1.1.12. explicit_defaults_for_timestamp=ON](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/explicit_defaults_for_timestamp)
 ##### 1.1.13. unique_checks=ON
+* 控制是否检查唯一约束的开关
+  * 全局，会话，动态变量，布尔型，默认值为1。如果设置为1，则存储引擎会对辅助索引执行唯一约束检查，发现重复值会报错拒绝插入，但是，如果设置为0，则存储引擎不会对辅助索引执行唯一约束检查，但仍然会在存储引擎层检查，如果发现重复值，仍然会报错拒绝插入，但设置为0时可能对大表插入有加速作用
+
 ##### 1.1.14. time_zone=SYSTEM
+* 用于指定客户端当前时区，在客户端连接初始化时，对客户端使用这个变量设置的时区，默认值为SYSTEM，代表使用system_time_zone系统变量设置的时区值。也可以使用--default-time-zone启动选项在服务器启动时显式指定该值。
+  * 全局，会话，动态变量，string类型，默认值为SYSTEM，代表使用system_time_zone系统变量设置的时区值。
+
 ##### 1.1.15. sync_frm=ON
+* 控制是否在创建非临时表时，同时把.frm文件落盘，这可能比较慢，但是在意外崩溃时更安全
+  * 全局变量，动态变量，布尔值，默认值为true。
+  * 该变量从5.7.6开始不建议使用，在8.0版本中已经废弃，默认内部开启，因为关闭这个参数被认为不安全
+
 ##### 1.1.16. super_read_only=OFF
-##### 1.1.17. sql_safe_updates=OFF
+* 控制是否开启super权限帐号只读。如果启用了read_only系统变量，则服务器仅允许具有SUPER权限的用户进行更新。 如果还同时启用了super_read_only系统变量，则服务器同时禁止具有SUPER的用户更新。在主库上对super_read_only的更改不会复制到从库上。主备各自设置该变量不会相互影响。
+  * 全局变量，动态变量，布尔型，默认值为OFF，5.7.8版本引入，要注意：该变量设置为ON时，会同时强制把read_only变量也设置为ON，当read_only变量设置为OFF时，也会同时强制把该变量设置为OFF
+
+##### [1.1.17. sql_safe_updates=OFF](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sql_safe_updates)
 ##### 1.1.18. datadir=/data/mysql/data/
+* 设置数据文件存放路径。如果log_bin、relay_log、error_log、general_log、slow_query_log、innodb_log_group_home_dir、innodb_data_home_dir等路径参数没有设置路径值时，默认会把这些参数对应的磁盘文件存放在datadir目录下
+  * 全局变量，只读变量，directory name类型，无默认值，但如果是二进制包安装，在mysql.server文件中的默认datadir=/usr/local/mysql/data，如果是编译安装或者rpm包安装，在mysql.server文件中的默认datadir=/var/lib/mysql。且rpm包的mysql.server中在启动时还会判断datadir是否存在，如果不存在还会创建一个datadir并进行mysqld的初始化操作，所以你会发现rpm包安装的mysql只需要rpm安装一下，然后直接service mysqld start就可以使用了。
+
 ##### 1.1.19. collation_server=utf8_bin
+* 设置server的默认校对规则（排序规则），该变量的值会被collation_database参数继承。如果创建表时没有单独设置校对规则，那么表也会继承，如果定义字段时没有单独指定校对规则，则字段也会继承。
+  * 全局，会话，动态变量，string类型，默认值为latin1_swedish_ci，有效值：通过select * from information_schema.collations;语句查询的结果集的COLLATION_NAME字段，其中IS_DEFAULT字段标识了是否是对应的CHARACTER_SET_NAME列列出的字符集的默认校对规则。
+  * 注意：5.7.x的版本不再支持collation启动选项，使用collation_server在配置文件中代替该启动选项。另外，如果character_set_server使用了非默认的字符集，则不指定校对规则时，会使用对应字符集的默认校对规则。
+
 ##### 1.1.20. character_set_server=utf8
+* 设置server的默认字符集，该变量的值会被character_set_client、character_set_connection、character_set_database、character_set_results、character_set_system参数继承。如果创建表时没有单独设置字符集，那么表也会继承，如果定义字段时没有单独指定字符集，则字段也会继承
+  * 全局，会话，动态变量，string类型，默认值为latin1，有效值：通过select * from information_schema.collations;语句查询结果集的CHARACTER_SET_NAME字段
+
 ##### 1.1.21. basedir=/usr/local/mysql
+* 指定mysql的程序安装路径，其中mysql相关的所有脚本中调用mysql的程序都默认使用该路径。
+  * 全局变量，只读变量，directory name类型，默认值通常为：/usr/local/mysql
+
 ##### 1.1.22. autocommit=1
-##### 1.1.23. auto_increment_increment=2
+* 控制是否开启自动提交模式。 如果设置为1，对表的所有更改将立即提交。 如果设置为0，则必须显式使用COMMIT提交事务或ROLLBACK回滚事务。 如果autocommit在session级别从0更改为1时（无论是在事务内还是在事务外，只要该值从0变为1，就会隐式提交当前会话中的所有事务），MySQL将对会话级别活跃的事务隐式执行COMMIT操作，默认情况下，客户端连接server是自动提交的。要使客户端以默认值0开始，请使用--autocommit = 0选项启动server来禁止全局自动提交值。 或者在启动server前在my.cnf中的[mysqld]标签下添加autocommit=0配置参数。
+  * 全局，会话，动态参数，布尔型，默认值为ON
+
+##### [1.1.23. auto_increment_increment=2](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/auto_increment_increment)
+
 ##### 1.1.24. auto_increment_offset=2
+* 设置自增的偏移量（起始值），常常与auto_increment_increment变量一起用于在主主复制环境中避开双写时的主键冲突。
+  * 全局，会话，动态变量，整型值，取值范围1~65535，如果设置该变量值为小于等于0时，默认使用1代替，如果设置为大于65535的值时，使用65535代替
+  * 注意：auto_increment_offset的值不能大于步长auto_increment_increment的值，如果设置大于auto_increment_increment的值，则在实际影响自增插入值时会被自动忽略auto_increment_offset的设置，而使用默认值1
+
 ##### 1.1.25. sql_mode=''
 ##### 1.1.26. read_only=OFF
 ##### 1.1.27. pid_file=/data/mysql/data/localhost.localdomain.pid
