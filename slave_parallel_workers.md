@@ -6,4 +6,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[max_binlog_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/max_binlog_size) | 下一篇：[binlog_row_image](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_row_image)
