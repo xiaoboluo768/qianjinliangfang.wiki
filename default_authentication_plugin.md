@@ -11,4 +11,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[slave_max_allowed_packet](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_max_allowed_packet) | 下一篇：[tmpdir](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/tmpdir)
