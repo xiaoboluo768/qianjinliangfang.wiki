@@ -7,4 +7,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_purge_batch_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_purge_batch_size) | 下一篇：[innodb_default_row_format](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_default_row_format)
