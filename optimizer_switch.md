@@ -8,7 +8,7 @@
   * 以下是每个标签（子选项）的含义如下表（所有子选项中，在5.6.9之后的版本默认值只有batched_key_access才是OFF，而BKA特性对于join查询有帮助，所以建议默认开启，要注意，目前基于成本的MRR估算太悲观，所以要使用MRR和BKA，必须要将mrr_cost_based设置为OFF，即5.6.x版本中除了mrr_cost_based建议设置为OFF之外，其他的子选项都建议设置为ON）：
 
 |优化特性名|标志名称|含义|默认值|
-|--|--|--|
+|--|--|--|--|
 |批量键访问|batched_key_access|控制是否开启BKA连接算法|OFF|
 |块嵌套循环|block_nested_loop|控制是否开启BNL连接算法|ON|
 |引擎条件下推|engine_condition_pushdown|控制是否开启引擎条件下推|ON|
