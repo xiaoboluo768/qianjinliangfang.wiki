@@ -7,4 +7,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[binlog_error_action](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_error_action) | 下一篇：[relay_log](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/relay_log)
