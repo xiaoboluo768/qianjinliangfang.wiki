@@ -14,4 +14,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_io_capacity](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_io_capacity) | 下一篇：[innodb_file_format](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_file_format)
