@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[binlog_row_image](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_row_image) | 下一篇：[slave_parallel_type](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_parallel_type)
