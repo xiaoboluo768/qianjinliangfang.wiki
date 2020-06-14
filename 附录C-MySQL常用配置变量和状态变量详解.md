@@ -554,119 +554,308 @@
 ##### [1.7.2. sync_master_info=10000](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sync_master_info)
 ##### 1.7.3. sync_relay_log=10000
 * 控制IO线程读取主库binlog往relay log中写了多少个events的时候就调用fdatasync()把binlog数据同步到relay log磁盘文件中，如果设置为0，则表示等到操作系统刷新到磁盘。
- * 全局变量，动态变量，默认值为10000，整型值，如果relay_log_recovery参数没有开启的话，则建议设置为1来保证IO线程读取的主库binlog数据能实时存盘到relay log文件中，以保证主从复制的正常运行。
-##### 1.7.4. relay_log_info_repository = TABLE
-##### 1.7.5. sync_relay_log_info=10000
-##### 1.7.6. relay_log_recovery = 1
-##### 1.7.7. sync_binlog = 1
-##### 1.7.8. gtid_mode = on
-##### 1.7.9. enforce_gtid_consistency = 1
-##### 1.7.10. binlog_format = ROW
-##### 1.7.11. max_binlog_size=512M
-##### 1.7.12. slave_parallel_workers=0
-##### 1.7.13. binlog_row_image=minimal
+  * 全局变量，动态变量，默认值为10000，整型值，如果relay_log_recovery参数没有开启的话，则建议设置为1来保证IO线程读取的主库binlog数据能实时存盘到relay log文件中，以保证主从复制的正常运行。
+
+##### [1.7.4. relay_log_info_repository = TABLE](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/relay_log_info_repository)
+##### [1.7.5. sync_relay_log_info=10000](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sync_relay_log_info)
+##### [1.7.6. relay_log_recovery = 1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/relay_log_recovery)
+##### [1.7.7. sync_binlog = 1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sync_binlog)
+##### [1.7.8. gtid_mode = on](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/gtid_mode)
+##### [1.7.9. enforce_gtid_consistency = 1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/enforce_gtid_consistency)
+##### [1.7.10. binlog_format = ROW](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_format)
+##### [1.7.11. max_binlog_size=512M](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/max_binlog_size)
+##### [1.7.12. slave_parallel_workers=0](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_parallel_workers)
+##### [1.7.13. binlog_row_image=minimal](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_row_image)
 ##### 1.7.14. max_binlog_cache_size=4G
-##### 1.7.15. binlog_cache_size=32K
+* 设置事务语句的总的最大binlog缓存大小，最小值为4096.最大可能值为16EB（exabytes），默认值为最大值，全局变量，动态变量，整型值。 最大推荐值为4GB; 这是由于MySQL目前二进制日志的position不能大于4GB
+  * 全局变量，动态变量，整型值，取值范围：4096~18446744073709551615（4K~16EB），默认值为最大值
+
+#####[ 1.7.15. binlog_cache_size=32K](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_cache_size)
 ##### 1.7.16. binlog_stmt_cache_size=32K
+* 设置非事务语句的binlog cache大小。 如果server支持事务性存储引擎，并且启用了二进制日志（--log-bin选项），则为每个客户端分配独立的事务和非事务语句binlog高速缓存（所有客户端的总的非事务语句binlog cache大小由变量max_binlog_stmt_cache_size控制，如果超过这个大小时会报错）。 如果在事务期间经常使用大的非事务性语句，则可以增加此高速缓存大小以获得更好的性能。 观察Binlog_stmt_cache_use和Binlog_stmt_cache_disk_use状态变量的大小，如果Binlog_stmt_cache_disk_use经常被使用到，则可以调整此变量的大小。 
+  * 全局变量，动态变量，默认值为32K，整型值
+
 ##### 1.7.17. max_binlog_stmt_cache_size=4G
-##### 1.7.18. slave_parallel_type=LOGICAL_CLOCK
-##### 1.7.19. slave_rows_search_algorithms='INDEX_SCAN,HASH_SCAN'
+* 与max_binlog_cache_size作用类似，但是限制非事务语句总的binlog cache大小
+
+##### [1.7.18. slave_parallel_type=LOGICAL_CLOCK](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_parallel_type)
+##### [1.7.19. slave_rows_search_algorithms='INDEX_SCAN,HASH_SCAN'](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_rows_search_algorithms)
 ##### 1.7.20. binlog-row-event-max-size=N
+* 控制row格式下，binlog event的最大大小，单位字节
+  * 该选项为mysqld启动选项，并不是系统变量，整型类型，默认值为8192字节，最小值256字节，大于256的值需要是256字节的倍数。当行event的大小大于此值时会被分割为这个启动选项指定的大小
+
 ##### 1.7.21. binlog_group_commit_sync_delay=0
+* 控制在将二进制日志文件同步到磁盘之前等待多少微秒以把事务合并到一个binlog group中一次性提交。 默认情况下，binlog-group-commit-sync-delay设置为0，表示没有延迟。 将binlog-group-commit-sync-delay设置为N时，可使更多的事务一次同步到磁盘，从而缩短了提交一组事务的总时间，因为较大的组提交能够减少磁盘IO，也能够减少提交事务消耗的总时间，适当调整该参数的值，可以提高从库并行复制性能，而不会影响主库的吞吐量和性能
+  * 全局变量，动态变量，整型值，默认值为0，最大值为1000000，单位毫秒，表示1000S，5.7.5版本引入
+
 ##### 1.7.22. binlog_group_commit_sync_no_delay_count=0
-##### 1.7.23. slave_preserve_commit_order=0
+* 在binlog-group-commit-sync-delay指定的延迟时间之内，一次组提交允许等待的最大事务数量，达到该参数指定的事务数量即进行组提交，不会再进行等待。 如果binlog-group-commit-sync-delay设置为0，则此选项不起作用
+  * 全局变量，动态变量，整型值，默认值为0，最大值为1000000，表示最大只允许等待1000000个事务合并到一个提交组里。5.7.5版本引入
+
+##### [1.7.23. slave_preserve_commit_order=0](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_preserve_commit_order)
 ##### 1.7.24. log_bin_trust_function_creators=1
+* 用于控制MySQL对存储函数和触发器创建的限制
+  * 全局变量，动态变量，布尔型值，默认值为0，表示在开启了log_bin参数的主库上，对于可能会造成数据改变的存储过程、函数和触发器不允许创建，主库在创建可能会造成数据改变的存储过程、函数和触发器时可能会报错误（Error Code: 1418. This function has none of DETERMINISTIC, NO SQL, or READS SQL DATA in its declaration and binary logging is enabled (you *might* want to use the less safe log_bin_trust_function_creators variable），因为备库在重放时可能造成主备数据不一致，如果确定不会改变数据，那么可以在创建存储过程和触发器的时候使用READS SQL DATA FUNCTION关键字来明确的告知MySQL服务器这个存储过程、函数和函数不会修改数据，因此可以在开启了log-bin的服务器上安全的创建并被复制到开启了log-bin的slave上。但是，如果slave复制重放存储过程、函数和触发器时可能会因为没有权限而无法执行（binlog中可能记录如：DEFINER=`root`@`%` 、DEFINER=`sspdbexecuter`@`localhost`的格式，slave重放时可能因为没有这个用户而没有权限执行）。可以设置该参数为1来解决上述的两个报错问题。
+
 ##### 1.7.25. log_bin_use_v1_row_events=0
-##### 1.7.26. binlog_checksum=CRC32
+* MySQL 5.6.6之后的版本使用V2版本的binlog row events，MySQL 5.6.6之前的MySQL Server版本不能读取。 将此选项设置为1时mysqld使用V1版本的binlog row events来记录二进制日志，在mysql5.6.6之前V1是唯一的binlog row events版本，将-log-bin-use-v1-row-events设置为0（默认值）时mysqld使用V2的binlog row events记录二进制日志
+  * 全局变量，只读变量，布尔型，默认值为OFF。
+
+##### [1.7.26. binlog_checksum=CRC32](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_checksum)
 ##### 1.7.27. master_verify_checksum=OFF
+* master_verify_checksum默认是禁用的; 如果启用，则主库使用二进制日志中的事件长度来验证事件，以便从库从二进制日志读取完整的事件（从库也需要同时使用参数slave_sql_verify_checksum=ON来打开校验checksum的功能），此时，如果读取到checksum不匹配的events时就会报错终止复制
+  * 全局变量，动态变量，布尔型，默认值为OFF
+
 ##### 1.7.28. binlog_error_action=IGNORE_ERROR
+* 控制当服务器无法写入二进制日志时如何处理，这可能会导致主库日志变得不一致，并且从库复制不同步。5.6.22以前的版本使用名为binlogging_impossible_mode的变量表示这个功能，5.6.22开始更名为binlog_error_action。
+  * 在MySQL 5.6中，binlog_error_action的默认值为IGNORE_ERROR，这意味着服务器记录错误，暂停日志记录并继续执行更新; 这是为了提供与旧版本的MySQL服务器的向后兼容性。 将此变量设置为ABORT_SERVER会使服务器在无法写入二进制日志时停止日志记录并关闭服务器; 这是建议的设置，特别是在复杂的复杂环境中
+  * 全局，会话，动态变量，枚举类型，默认值为IGNORE_ERROR（5.7.7开始默认值为ABORT_SERVER），可选值有：ABORT_SERVER，设置为IGNORE_ERROR时可能在server无法写入binlog主库继续更新导致主从数据不一致
+
 ##### 1.7.29. slave_net_timeout=60
-##### 1.7.30. server_id=N
+* 备库等待主库发送数据的超时时间，如果超过这个时间主库还未发送任何消息，则从库人为主库的master/slave连接已经断开了，开始尝试重连操作，重连操作的间隔时间以及重试次数由change master的MASTER_CONNECT_RETRY和MASTER_RETRY_COUNT另个参数在做change master语句的时候指定的。该指定值同时会记录到mysql.slave_master_info表的Connect_retry和Retry_count字段中
+  * 全局变量，动态变量，整型值，最小值为1，5.7.7之前的版本默认值为3600，5.7.7及其之后的版本默认值为60，单位为秒
+
+##### [1.7.30. server_id=N](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/server_id)
 ##### 1.7.31. relay_log_purge=ON
+* 设置是否在sql线程重放完relay log之后，把对应的重放完的relay log自动清理掉，因为对于从库来讲，重放完的relay log代表着对应的数据已经写到数据文件中。
+  * 全局变量，动态变量，布尔型，默认值为true
+
 ##### 1.7.32. relay_log_index=/data/mysql/data/localhost-relay-bin.index
-##### 1.7.33. relay_log=relay_log
+* 中继日志的索引文件名称和路径，与log_bin_index类似。在5.7.x及其之后的版本中，表示默认复制通道中的中继日志的索引文件名称和路径
+  * 全局变量，只读变量，file name类型，默认值需要看relay_log系统变量如何设置，如果relay_log显式设置且是带路径的，那么relay_log_index默认值为relay_log指定值+.index，如果relay_log显式设置但是未带路径，那么relay_log_index默认值为datadir+relay_log指定值+.index，如果relay_log_index未指定，那么默认值为datadir+*host_name*-relay-bin.index，实际上从mysql5.6.2版本开始，mysql内部生成了一个变量relay_log_basename，从结果上看，如果使用了主备复制，那么relay_log_index值总是为relay_log_basename+.index
+
+##### [1.7.33. relay_log=relay_log](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/relay_log)
 ##### 1.7.34. relay_log_basename=/data/mysql/data/localhost-relay-bin
-##### 1.7.35. gtid_next=AUTOMATIC
+* 保存中继日志文件的完整路径
+  * 全局变量，只读变量，file name类型，默认值为datadir + '/' + hostname + '-relay-bin'，如果relay_log变量指定了值而没有指定路径，那么该变量的值自动变更为datadir+relay_log指定值，如果relay_log指定了值且带有路径，那么该变量的值自动变更为与relay_log值相同
+
+##### [1.7.35. gtid_next=AUTOMATIC](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/gtid_next)
 ##### 1.7.36. slave_load_tmpdir=/home/mysql/data/mysqldata1/tmpdir
-##### 1.7.37. gtid_purged='af9c79b8-fb3f-11e5-93df-000c295e08a0:1-11978'
-##### 1.7.38. binlog_gtid_simple_recovery=ON
-##### 1.7.39. gtid_executed='799ef59c-4126-11e7-83ce-00163e407cfb:1-122471'
-##### 1.7.40. gtid_executed_compression_period=1000
+* 从库创建临时文件的目录的名称。当从库SQL线程复制LOAD DATA INFILE语句时，它会从中继日志加载的文件内容并提取出来存放到一个临时文件中，然后再将其加载到从库的数据表中。如果load data语句主库上提交一个很大的文件，则从库上生成的临时文件也会很大。因此，建议使用此选项指定这个临时文件的存放目录到一个拥有足够可用空间的文件系统中，在这种情况下，中继日志也会很大，所以您可能也需要使用--relay-log选项将中继日志放在与该临时相同的文件系统中
+  * 全局变量，只读变量，directory name类型，默认值与tmpdir相同
+  * PS：此选项指定的目录应该位于基于磁盘的文件系统（而不是基于内存的文件系统）中，因为用于复制LOAD DATA INFILE的临时文件必须能够在机库中持久化，一边从库重新启动之后能够继续运行以保证主备数据的一致性。该目录不能位于操作系统重启可能执行清理操作的路径下。
+
+##### [1.7.37. gtid_purged='af9c79b8-fb3f-11e5-93df-000c295e08a0:1-11978'](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/gtid_purged)
+##### [1.7.38. binlog_gtid_simple_recovery=ON](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_gtid_simple_recovery)
+##### [1.7.39. gtid_executed='799ef59c-4126-11e7-83ce-00163e407cfb:1-122471'](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/gtid_executed)
+##### [1.7.40. gtid_executed_compression_period=1000](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/gtid_executed_compression_period)
 ##### 1.7.41. gtid_owned=''
-##### 1.7.42. binlog_order_commits=ON
+* 此变量保存的GTID集合值取决于其作用范围，当使用会话级别查看时，该变量显示包含该客户端的所有GTID集合; 当使用全局级别查看时，该变量显示server中所有的GTID集合
+  * 通常情况下该变量的会话，全局级别都为空串
+  * 全局，会话，只读变量，字符串类型
+
+##### [1.7.42. binlog_order_commits=ON](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_order_commits)
 
 #### 1.8. 半同步复制设置
 ##### 1.8.1. rpl_semi_sync_master=semisync_master.so
+* 指定半同步复制在master上使用的库文件名称，不需要使用路径，该参数为mysqld启动参数，并非system variables，在my.cnf中不需要指定，只需要在安装插件库时使用INSTALL PLUGIN rpl_semi_sync_master SONAME 'semisync_master.so';语句安装过这个库即可。
+
 ##### 1.8.2. rpl_semi_sync_master_enabled = 1
+* 是否在主库上启用半同步复制插件，如果开启，则需要主库上已经安装了semisync_master.so插件库
+  * 全局变量，动态变量，默认值为OFF，布尔型值
+
 ##### 1.8.3. rpl_semi_sync_master_timeout = 3000
-##### 1.8.4. rpl_semi_sync_master_trace_level=32
-##### 1.8.5. rpl_semi_sync_master_wait_no_slave=ON
+* 当参数rpl_semi_sync_master_enabled 开启时，该参数控制主库使用半同步复制机制把binlog发送到slave之后，等待从库ACK接收确认包的时间，如果在这个超时时间之内收到slave的接收确认包，则继续使用半同步复制机制同步下一个事务的binlog到从库，如果在这个超时时间之内未收到任何slave的接收确认包，则主库自动切换为异步复制。
+  * 全局变量，动态变量，默认为10000，表示10S（10000毫秒），整型值。
+
+##### [1.8.4. rpl_semi_sync_master_trace_level=32](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/rpl_semi_sync_master_trace_level)
+##### [1.8.5. rpl_semi_sync_master_wait_no_slave=ON](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/rpl_semi_sync_master_wait_no_slave)
 ##### 1.8.6. rpl_semi_sync_slave=semisync_slave.so
+* 指定半同步复制在slave上使用的库文件名称，不需要使用路径，该参数为mysqld启动参数，并非system variables，在my.cnf中不需要指定，只需要在安装插件库时使用INSTALL PLUGIN rpl_semi_sync_slave SONAME 'semisync_slave.so';语句安装过这个库即可。
+
 ##### 1.8.7. rpl_semi_sync_slave_enabled = 1
+* 是否在从库上启用半同步复制插件，如果开启，则需要从库上已经安装了semisync_slave.so插件库
+  * 全局变量，动态变量，默认值为OFF，布尔型值
+
 ##### 1.8.8. rpl_semi_sync_slave_trace_level=32
+* 参考主库的rpl_semi_sync_master_trace_level参数解释部分
+
 ##### 1.8.9. rpl_semi_sync_master_wait_for_slave_count=1
-##### 1.8.10. rpl_semi_sync_master_wait_point=AFTER_SYNC
+* 主库需要接收到都少个从库的ACK确认之后，主库的事务才进行提交。即，主库在继续提交事务操作之前，每个事务必须接收到的从库ACK确认数量。 默认情况下，rpl_semi_sync_master_wait_for_slave_count为1，意味着在接收到单个从库ACK确认之后，半同步复制将继续进行。设置为最小值1时性能最好。  如果rpl_semi_sync_master_wait_for_slave_count为大于1，则大于1个从库必须在由rpl_semi_sync_master_timeout配置的超时期限之前确认事务的接收，以便可以持续保持半同步复制模式。 如果不满足这个参数定义的从库个数在超时期间内给主库ACK确认事务，则主库将降级为异步复制。 注意 此行为也取决于rpl_semi_sync_master_wait_no_slave 设置，详情参考rpl_semi_sync_master_wait_no_slave 
+  * 全局变量，动态变量，整型值，最小值为1，最大值为65535，默认值为1。5.7.3版本引入
+
+##### [1.8.10. rpl_semi_sync_master_wait_point=AFTER_SYNC](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/rpl_semi_sync_master_wait_point)
 
 #### 1.9. performance_schema设置
-##### 1.9.1. performance_schema=OFF
-##### 1.9.2. max_digest_length=1024
+##### [1.9.1. performance_schema=OFF](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema)
+##### [1.9.2. max_digest_length=1024](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/max_digest_length)
 ##### 1.9.3. performance_schema_max_digest_length=1024
-##### 1.9.4. performance_schema_accounts_size=-1
+* 用于控制标准化形式的SQL语句文本在存入performance_schema时的限制长度，该变量与max_digest_length变量相关
+  * 全局变量，只读变量，默认值1024字节，整型值，取值范围0~1048576，5.6.26和5.7.8版本中引入
+
+##### [1.9.4. performance_schema_accounts_size=-1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_accounts_size)
 ##### 1.9.5. performance_schema_digests_size=10000
-##### 1.9.6. performance_schema_events_stages_history_long_size=10000
-##### 1.9.7. performance_schema_events_stages_history_size=10
-##### 1.9.8. performance_schema_events_statements_history_long_size=10000
-##### 1.9.9. performance_schema_events_statements_history_size=10
+* 控制events_statements_summary_by_digest表中的最大行数。如果产生的语句摘要信息超过此最大值，便无法继续存入该表，此时performance_schema会增加状态变量Performance_schema_digest_lost的值
+  * 全局变量，只读变量，整型值，单位为行，取值范围-1~1048576，为-1时表示自动计算，但通常情况下，自动计算出的值都是10000，如果不够可自行调整，5.6.5版本引入
+
+##### [1.9.6. performance_schema_events_stages_history_long_size=10000](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_events_stages_history_long_size)
+##### [1.9.7. performance_schema_events_stages_history_size=10](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_events_stages_history_size)
+##### [1.9.8. performance_schema_events_statements_history_long_size=10000](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_events_statements_history_long_size)
+##### [1.9.9. performance_schema_events_statements_history_size=10](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_events_statements_history_size)
 ##### 1.9.10. performance_schema_events_transactions_history_long_size=10000
+* 控制events_transactions_history_long 表中的最大行数
+  * 全局变量，只读变量，整型值，5.7.3版本引入，默认值为-1，通常情况下，自动计算的值都是10000
+
 ##### 1.9.11. performance_schema_events_transactions_history_size=10
-##### 1.9.12. performance_schema_events_waits_history_long_size=10000
-##### 1.9.13. performance_schema_events_waits_history_size=10
-##### 1.9.14. performance_schema_hosts_size=-1
+* 控制events_transactions_history 表中的每个线程的最大行数
+  * 全局变量，只读变量，整型值，5.7.3版本引入，默认值为-1，通常情况下，自动计算的值都是10
+
+##### [1.9.12. performance_schema_events_waits_history_long_size=10000](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_events_waits_history_long_size)
+##### [1.9.13. performance_schema_events_waits_history_size=10](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_events_waits_history_size)
+##### [1.9.14. performance_schema_hosts_size=-1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_hosts_size)
 ##### 1.9.15. performance_schema_max_cond_classes=80
-##### 1.9.16. performance_schema_max_cond_instances=-1
+* 控制condition instruments的最大载入数量
+  * 全局变量，只读变量，整型值，默认值为80
+  * 如果某带有condition instruments的插件在载入时因为该变量的限制无法载入对应的instruments，则performance_schema会增加状态变量Performance_schema_cond_classes_lost的值
+
+##### [1.9.16. performance_schema_max_cond_instances=-1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_max_cond_instances)
 ##### 1.9.17. performance_schema_max_file_classes=80
-##### 1.9.18. performance_schema_max_file_handles=32768
-##### 1.9.19. performance_schema_max_file_instances=-1
+* 控制file instruments载入最大数量
+  * 全局变量，只读变量，整型值，默认值5.7.8及其之前的版本默认为50，5.7.9及其之后的版本默认为80
+  * 如果某带有file instruments的插件在载入时因为该变量限制无法载入对应的instruments，则performance_schema会增加状态变量Performance_schema_file_classes_lost的值
+
+##### [1.9.18. performance_schema_max_file_handles=32768](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_max_file_handles)
+##### [1.9.19. performance_schema_max_file_instances=-1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_max_file_instances)
 ##### 1.9.20. performance_schema_max_index_stat=-1
+* 控制在performance_schema中维护索引统计信息的最大数量，如果超出这个参数定义的值，则会发生索引统计信息丢失，此时performance_schema会增加状态变量Performance_schema_index_stat_lost的值
+  * 全局变量，只读变量，整型值，默认值为-1，自动计算时使用perform_schema_max_table_instances的值来自动调整，5.7.6版本引入
+
 ##### 1.9.21. performance_schema_max_memory_classes=320
+* 控制最大memory instruments的载入数量
+  * 如果带有memory instruments的插件在载入时因为该变量的限制无法载入对应的instruments，则performance_schema会增加状态变量Performance_schema_memory_classes_lost的值
+  * 全局变量，只读变量，整型值，5.7.2版本引入，5.7.4及其之前的版本默认值为250，5.7.5及其之后的版本默认值为320
+
 ##### 1.9.22. performance_schema_max_metadata_locks=-1
+* MDL锁instruments的最大数量，这个值控制metadata_locks表中的最大行数
+  * 如果产生的MDL锁数量超过了该变量定义的值，则超出部分将不能被instrumetns监控，此时performance_schema会增加系统变量Performance_schema_metadata_lock_lost的值
+  * 全局变量，只读变量，整型值，5.7.3版本引入，默认值为-1
+
 ##### 1.9.23. performance_schema_max_mutex_classes=210
-##### 1.9.24. performance_schema_max_mutex_instances=-1
+* 控制mutex锁 instruments的最大载入数量
+  * 全局变量，只读变量，整型值，默认值为200
+  * 如果某带有mutex instruments的插件在载入时因为该变量的限制无法载入对应的instruments，则performance_schema会增加状态变量Performance_schema_mutex_classes_lost的值
+
+##### [1.9.24. performance_schema_max_mutex_instances=-1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_max_mutex_instances)
 ##### 1.9.25. performance_schema_max_prepared_statements_instances=-1
+* 控制prepared_statements_instances表中的最大行数，如果这个行数被塞满，那么当后续再有prepared statemen信息的时候就不能够被instruments检测到，此时performance_schema会增加系统变量Performance_schema_prepared_statements_lost的值
+  * 全局变量，只读变量，整型值，5.7.4版本引入，默认值为-1，自动计算基于系统变量max_prepared_stmt_count的值计算，max_prepared_stmt_count系统变量的默认值为16382
+
 ##### 1.9.26. performance_schema_max_program_instances=-1
-##### 1.9.27. performance_schema_max_rwlock_classes=40
-##### 1.9.28. performance_schema_max_rwlock_instances=-1
+* 控制performance_schema维护的最大存储程序数量的统计信息，如果存储程序超过该变量定义的值，则performance_schema会增加状态变量Performance_schema_program_lost的值
+  * 全局变量，只读变量，整型值，5.7.2版本引入，5.7.5及其之前的版本默认值为5000，5.7.6及其之后的版本默认值为-1
+
+##### [1.9.27. performance_schema_max_rwlock_classes=40](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_max_rwlock_classes)
+##### [1.9.28. performance_schema_max_rwlock_instances=-1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_max_rwlock_instances)
 ##### 1.9.29. performance_schema_max_socket_classes=10
-##### 1.9.30. performance_schema_max_socket_instances=-1
+* 控制socket instruments最大载入数量
+  * 全局变量，只读变量，整型值，默认值为10，5.6.3版本引入
+  * 如果某带有socket instruments的插件在载入时因为该变量的限制无法载入对应的instruments，则performance_schema会增加状态变量Performance_schema_socket_classes_lost的值
+
+##### [1.9.30. performance_schema_max_socket_instances=-1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_max_socket_instances)
 ##### 1.9.31. performance_schema_max_sql_text_length=1024
+* 控制存入events_statements_current，events_statements_history和events_statements_history_long语句事件表中的SQL_TEXT列的最大SQL长度字节数。 超出系统变量performance_schema_max_sql_text_length的部分将被丢弃，不会记录，一般情况下不需要调整该参数，除非被截断的部分与其他SQL比起来有很大差异
+  * 全局变量，只读变量，整型值，默认值为1024字节，取值范围为0~1048576，5.7.6版本引入
+  * 降低系统变量performance_schema_max_sql_text_length值可以减少内存使用，但如果汇总的SQL中，被截断部分有较大差异，会导致没有办法再对这些有较大差异的SQL进行区分。 增加该系统变量值会增加内存使用，但对于汇总SQL来讲可以更精准地区分不同的部分。
+
 ##### 1.9.32. performance_schema_max_stage_classes=150
+* 控制stage instruments最大载入数量
+  * 全局变量，只读变量，整型值，默认值为150，5.6.3版本引入
+  * 如果某带有stage instruments的插件在载入时因为该变量的限制无法载入对应的instruments，则performance_schema会增加状态变量Performance_schema_stage_classes_lost的值
+
 ##### 1.9.33. performance_schema_max_statement_classes=193
+* 控制statement instruments的最大数量
+  * 全局变量，只读变量，整型值，默认值为-1，默认值server在初始化时根据client/server协议中的命令数量和server中支持的SQL语句类型的数量自动计算的
+  * 不建议修改该变量(设置为0除外，因为设置为0时禁用所有语句检测以及相关的内存分配），将变量设置为除默认值之外的其他非零值没有任何好处，因为大于默认值时需要分配更多的内存
+
 ##### 1.9.34. performance_schema_max_statement_stack=10
-##### 1.9.35. performance_schema_max_table_handles=-1
-##### 1.9.36. performance_schema_max_table_instances=-1
+* 控制performance_schema中维护的存储程序统计信息的的最大调用嵌套深度，当调用嵌套层级超过了该变量定义的值时，performance_schema就会增加状态变量Performance_schema_nested_statement_lost的值，并且丢失超过层级的统计信息
+  * 全局变量，只读变量，整型值，默认值为10，5.7.2版本引入
+
+##### [1.9.35. performance_schema_max_table_handles=-1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_max_table_handles)
+##### [1.9.36. performance_schema_max_table_instances=-1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_max_table_instances)
 ##### 1.9.37. performance_schema_max_table_lock_stat=-1
+* 控制在performance_schema中维护的最大表锁统计信息数量，如果表锁数量超过这个参数定义的数量，超出部分将无法记录表锁统计信息，此时performance_schema将增加状态变量Performance_schema_table_lock_stat_lost的值
+  * 全局变量，只读变量，整型值，默认值为-1，5.7.6版本引入
+
 ##### 1.9.38. performance_schema_max_thread_classes=50
-##### 1.9.39. performance_schema_max_thread_instances=-1
-##### 1.9.40. performance_schema_session_connect_attrs_size=512
+* 控制thread instruments最大载入数量
+  * 全局变量，只读变量，整型值，默认值为50
+  * 如果某带有thread instruments的插件在载入时因为该变量的限制无法载入对应的instruments，则performance_schema会增加状态变量Performance_schema_thread_classes_lost的值
+
+##### [1.9.39. performance_schema_max_thread_instances=-1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_max_thread_instances)
+##### [1.9.40. performance_schema_session_connect_attrs_size=512](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_session_connect_attrs_size)
 ##### 1.9.41. performance_schema_setup_actors_size=-1
+* 控制setup_actors表中的最大行数
+  * 全局变量，只读变量，整型值
+    * 5.6.x版本中，默认值为100，5.6.1版本引入
+    * 5.7.x版本中，5.7.5及其之前的版本默认值为100，5.7.6及其之后的版本默认值为-1
+
 ##### 1.9.42. performance_schema_setup_objects_size=-1
-##### 1.9.43. performance_schema_users_size=-1
+* 控制setup_objects表中的最大行数
+  * 全局变量，只读变量，整型值
+    * 5.6.x版本中，默认值为100，5.6.1版本引入
+    * 5.7.x版本中，5.7.5及其之前的版本默认值为100，5.7.6及其之后的版本默认值为-1
+
+##### [1.9.43. performance_schema_users_size=-1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_users_size)
 ##### 1.9.44. performance_schema_consumer_events_stages_current=FALSE
+* 在mysql server启动时是否就开启events_stages_current表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
 ##### 1.9.45. performance_schema_consumer_events_stages_history=FALSE
+* 在mysql server启动时是否就开启events_stages_history表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
 ##### 1.9.46. performance_schema_consumer_events_stages_history_long=FALSE
+* 在mysql server启动时是否就开启events_stages_history_long表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
 ##### 1.9.47. performance_schema_consumer_events_statements_current=TRUE
+* 在mysql server启动时是否就开启events_statements_current表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
 ##### 1.9.48. performance_schema_consumer_events_statements_history=TRUE
+* 在mysql server启动时是否就开启events_statements_history表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
 ##### 1.9.49. performance_schema_consumer_events_statements_history_long=FALSE
+* 在mysql server启动时是否就开启events_statements_history_long表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
 ##### 1.9.50. performance_schema_consumer_events_transactions_current=FALSE
+* 在mysql server启动时是否就开启events_transactions_current表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
 ##### 1.9.51. performance_schema_consumer_events_transactions_history=FALSE
+* 在mysql server启动时是否就开启events_transactions_history表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
 ##### 1.9.52. performance_schema_consumer_events_transactions_history_long=FALSE
+* 在mysql server启动时是否就开启events_transactions_history_long表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
 ##### 1.9.53. performance_schema_consumer_events_waits_current=FALSE
+* 在mysql server启动时是否就开启events_waits_current表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
 ##### 1.9.54. performance_schema_consumer_events_waits_history=FALSE
+* 在mysql server启动时是否就开启events_waits_history表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
 ##### 1.9.55. performance_schema_consumer_events_waits_history_long=FALSE
-##### 1.9.56. performance_schema_consumer_global_instrumentation=TRUE
+* 在mysql server启动时是否就开启events_waits_history_long表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
+##### [1.9.56. performance_schema_consumer_global_instrumentation=TRUE](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_consumer_global_instrumentation)
 ##### 1.9.57. performance_schema_consumer_statements_digest=TRUE
+* 在mysql server启动时是否就开启events_statements_summary_by_digest 表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
 ##### 1.9.58. performance_schema_consumer_thread_instrumentation=TRUE
+* 在mysql server启动时是否就开启events_xxx_summary_by_yyy_by_event_name表的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置
+  * 启动选项，不是system variables
+
 ##### 1.9.59. performance_schema_instrument[=name]
+* 在mysql server启动时是否就开启相应的instruments，其中[=name]可以指定为具体的Instruments名称（但是这样如果有多个需要指定的时候，就需要使用该选项多次），也可以使用通配符，可以指定instruments相同的前缀+通配符，也可以使用%代表所有的instruments
 
 #### 1.10 group_replication
 ##### 1.10.1. group_replication_allow_local_disjoint_gtids_join
