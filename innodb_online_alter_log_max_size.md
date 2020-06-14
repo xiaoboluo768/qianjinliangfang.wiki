@@ -4,4 +4,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_read_only](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_read_only) | 下一篇：[innodb_tmpdir](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_tmpdir)
