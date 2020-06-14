@@ -17,4 +17,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[slave_parallel_workers](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_parallel_workers) | 下一篇：[binlog_cache_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_cache_size)
