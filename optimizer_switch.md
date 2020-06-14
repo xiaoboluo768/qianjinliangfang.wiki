@@ -26,6 +26,7 @@
 |物化子查询|materialization|控制是否开启物化查询（包括半连接物化查询）|ON|
 ||subquery_materialization_cost_based|控制是否开启基于成本的物化子查询选择|ON|
 
+------
 
   * 控制查询优化器优化行为的参数（>=5.7.8版本）
   * 与5.6类似，以下列出5.7中的默认值，与5.6相同的选项就不再列举，只列出5.7新增的优化器策略，5.7默认值为：index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on
