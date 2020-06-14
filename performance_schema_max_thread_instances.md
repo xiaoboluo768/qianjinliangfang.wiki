@@ -8,4 +8,6 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[performance_schema_max_table_instances](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_max_table_instances) | 
+
+下一篇：[performance_schema_session_connect_attrs_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_session_connect_attrs_size)
