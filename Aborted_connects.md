@@ -8,4 +8,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[Aborted_clients](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Aborted_clients) | 下一篇：[Slave_open_temp_tables](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Slave_open_temp_tables)
