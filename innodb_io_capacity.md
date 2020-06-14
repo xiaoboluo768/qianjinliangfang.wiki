@@ -6,4 +6,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_buffer_pool_dump_at_shutdown](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_buffer_pool_dump_at_shutdown) | 下一篇：[innodb_flush_method](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_flush_method)
