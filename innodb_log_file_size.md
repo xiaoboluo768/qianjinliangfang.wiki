@@ -26,4 +26,4 @@ select round((@a2-@a1) /1024/1024/@@innodb_log_files_in_group) as MB;
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_file_format](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_file_format) | 下一篇：[innodb_thread_concurrency](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_thread_concurrency)
