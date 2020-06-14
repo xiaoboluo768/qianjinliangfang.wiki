@@ -7,4 +7,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[binlog_gtid_simple_recovery](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_gtid_simple_recovery) | 下一篇：[gtid_executed_compression_period](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/gtid_executed_compression_period)
