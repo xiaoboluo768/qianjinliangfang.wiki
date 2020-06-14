@@ -7,4 +7,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[slave_rows_search_algorithms](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_rows_search_algorithms) | 下一篇：[log_bin_trust_function_creators](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/log_bin_trust_function_creators)
