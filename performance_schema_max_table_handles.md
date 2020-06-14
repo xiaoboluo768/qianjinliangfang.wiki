@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[performance_schema_max_sql_text_length](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_max_sql_text_length) | 下一篇：[performance_schema_max_table_instances](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_max_table_instances)
