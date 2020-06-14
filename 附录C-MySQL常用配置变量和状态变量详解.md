@@ -353,27 +353,62 @@
   * PS：请根据数据库配置高低设置 binlog_transaction_dependency_history_size，性能有富余的实例可以适当调大该参数，找到更小的 commit parent，提高备库回放并行度。内存和CPU紧张的实例最好避免在 WriteSet上消耗太多资源。binlog_transaction_dependency_history_size 过大，不光消耗内存，还会降低冲突查询的效率
 
 #### 1.6. innodb引擎设置
-##### 1.6.1. innodb_buffer_pool_size = 160G
-##### 1.6.2. innodb_buffer_pool_instances = 16
+##### [1.6.1. innodb_buffer_pool_size = 160G](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_buffer_pool_size)
+##### [1.6.2. innodb_buffer_pool_instances = 16](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_buffer_pool_instances)
 ##### 1.6.3. innodb_buffer_pool_dump_at_shutdown = 1
+* 如果开启该参数，停止MySQL服务时，InnoDB将InnoDB缓冲池中的热数据页列表保存到本地硬盘中，默认在共享表空间文件的路径下（innodb_data_home_dir参数定义的路径下）的ib_buffer_pool文件（innodb_buffer_pool_filename控制文件名称：默认datadir下的ib_buffer_pool，路径不可更改只可更改文件名。文件内容为文本格式，每个热数据页对应一行记录，格式为tablespace_id, page_id）
+  * 全局变量，动态变量，布尔型值，在5.6.x版本中默认关闭，在5.7.6及其之前的5.7.x版本中默认关闭，在5.7.7及其之后的版本中，默认开启
+  * PS：当innodb_fast_shutdown设置为大于1时，在关闭MySQL会导致无法导出ib_buffer_pool文件，即使参数innodb_buffer_pool_dump_at_shutdown的默认值为ON也不行，这个时候要导出ib_buffer_pool文件，要么使用set global innodb_buffer_pool_dump_now=ON手动触发导出，要么set global innodb_fast_shutdown=1或者0，再关闭MySQL，否则无法自动导出ib_buffer_pool这个文件，在下次启动时会导致加载这个文件报错：[ERROR] InnoDB: Cannot open '/data/mysqldata3306241/innodb_ts/ib_buffer_pool' for reading: No such file or directory
+
 ##### 1.6.4. innodb_buffer_pool_load_at_startup = 1
-##### 1.6.5. innodb_io_capacity = 10000
-##### 1.6.6. innodb_flush_method = O_DIRECT
-##### 1.6.7. innodb_file_format = Barracuda
+* 如果在my.cnf中设置为ON，则就会在mysqld启动之后，重新加载缓冲池热数据页列表ib_buffer_pool文件
+  * 全局变量，只读变量，布尔型值，5.6.x、5.7.6及其之前的的版本默认为OFF，5.7.7及其之后的版本默认为ON
+
+##### [1.6.5. innodb_io_capacity = 10000](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_io_capacity)
+##### [1.6.6. innodb_flush_method = O_DIRECT](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_flush_method)
+##### [1.6.7. innodb_file_format = Barracuda](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_file_format)
 ##### 1.6.8. innodb_flush_neighbors = 0
-##### 1.6.9. innodb_log_file_size = 17179869184
+* 开启与关闭刷新邻接页功能（buffer pool中相对于磁盘上相同的区中的脏页），默认为1，可动态修改，枚举类型。对于传统机械磁盘建议设置为1即启用，对于SSD则建议设置为0即关闭。此外还有一个为2的值，该值也同样刷新邻接页，但不要求在同一个区中的脏页是连续的。而1是要求buffer pool中相对于磁盘上相同的区之外，还要求在同一个区中是连续的
+
+##### [1.6.9. innodb_log_file_size = 17179869184](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_log_file_size)
 ##### 1.6.10. innodb_log_files_in_group = 2
+* 设置redo log日志组中有多少个redo log文件，全局变量，只读变量，默认值且也是推荐值为2，最大值为100，最小值也为2，整型值。
+
 ##### 1.6.11. innodb_purge_threads = 4
-##### 1.6.12. innodb_thread_concurrency = 64
+* 控制purge线程是否独立出主线程，开启多少个独立的purge线程，如果CPU核心数比较多且磁盘性能比较高，可适当修改上面几个参数。
+  * 全局变量，只读变量，5.6.4及其之前的版本默认值为0，5.6.5开始的版本默认值为1，最大值为32，整型值。
+  * 设置多个独立purge线程时，有助于提高DML多表操作的效率。以及减少innodb内部的资源争用。
+
+##### [1.6.12. innodb_thread_concurrency = 64](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_thread_concurrency)
 ##### 1.6.13. innodb_write_io_threads = 16
+* 控制innodb内部写线程数量参数，全局变量，只读变量，默认值为4，最小值为1，最大值为64
+  * 在一台机器上跑多实例的时候，要注意操作系统的aio-max-nr设置限制。如果被限制时，要么增大操作系统的这个值，要么减少my.cnf中的配置
+  * 另外，binlog的刷新也是使用这个线程，特别是sync_binlog=1时也要把这个参数加一
+
 ##### 1.6.14. innodb_read_io_threads = 16
+* 控制innodb内部读线程数量参数，全局变量，只读变量，默认值为4，最小值为1，最大值为64
+
 ##### 1.6.15. innodb_file_per_table = 1
-##### 1.6.16. innodb_autoinc_lock_mode = 2
+* 设置innodb表是否使用独立表空间，如果设置为1，表示使用独立表空间，每个表的表数据、索引信息、插入缓冲bitmap在独立表空间里存放，但是表的元数据、undo log、插入缓冲等等还是保存在共享表空间里
+  * 全局变量，动态变量（如果动态修改，立即对所有的连接生效，动态修改需要有super权限），5.6.5及其之前的版本默认为OFF，5.6.6及其之后的版本默认为ON，当为OFF时，所有的表的数据和索引都存放在共享表空间， 共享表空间增大之后无法收缩(5.7.x版本可以自动收缩)
+
+##### [1.6.16. innodb_autoinc_lock_mode = 2](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_autoinc_lock_mode)
 ##### 1.6.17. innodb_open_files=4096
+* innodb引擎限制一次打开表空间文件.ibd的文件描述符数量，只在使用独立表空间时才有用，范围10~4294967295
+  * 全局变量，只读变量，5.6.6之后的版本默认为-1,表示根据实际打开数量自动设置（自动计算规则：如果innodb_file_per_table没有打开，则默认值为300，如果打开了，则以innodb_open_files与table_open_cache中的较大值为准）。5.6.5及其之前的版本默认为300。
+  * 该值仅用于限制innodb表空间.ibd文件的描述符数量，不影响table cache的数量，增大这个变量需要注意同时修改server层的变量open_files_limit=num（只读变量），这个参数为系统级别的文件句柄限制参数，由于每个session操作数据库表时都要占用文件描述符，数据库连接本身也要占用文件描述符，因此如果手动指定innodb_open_files参数时，还需要注意并发连接数量open_files_limit的大小设置
+
 ##### 1.6.18. innodb_adaptive_hash_index=ON
-##### 1.6.19. innodb_data_file_path=ibdata1:20M:autoextend
+* 控制innodb自适应哈希索引特性是否开启参数，全局变量，动态变量（修改需要有super权限），默认为ON，布尔型值。开启时，会在内存中把热点数据对应的B树索引在内存中映射到一个hash表中，这样可以加快热点数据的查询
+  * 禁用自适应散列索引会立即清空hash散列表。当散列表被清空时，正常操作可以继续，但正在使用hash散列表的查询立即直接访问B树索引。当重新启用自适应hash散列索引时，又会在内存中把热点数据对应的B树索引在内存中重新映射到一个hash表中
+
+##### [1.6.19. innodb_data_file_path=ibdata1:20M:autoextend](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_data_file_path)
 ##### 1.6.20. innodb_log_group_home_dir=.
+* 设置日志组文件路径和文件名称，全局变量，只读变量，默认为datadir+ib_logfileN
+
 ##### 1.6.21. innodb_doublewrite=ON
+* 控制Innodb双写缓冲的开关的变量，因为双写缓冲是对连续磁盘空间的顺序写，因此开启双写缓冲对性能的影响不太大（但刷数据的流量会增加一半），对于要求高性能，又能容忍极端情况下可以丢失少量数据的应用，可以在配置文件中增加innodb_doublewrite=0来关闭双写缓冲
+ * 全局变量，只读变量，默认值为ON，布尔型值
 ##### 1.6.22. innodb_fast_shutdown=1
 ##### 1.6.23. innodb_flush_log_at_trx_commit=1
 ##### 1.6.24. innodb_force_recovery=0
