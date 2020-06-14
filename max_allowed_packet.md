@@ -6,4 +6,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[transaction_isolation](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/transaction_isolation) | 下一篇：[max_length_for_sort_data](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/max_length_for_sort_data)
