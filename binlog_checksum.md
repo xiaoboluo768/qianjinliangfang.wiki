@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[log_bin_trust_function_creators](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/log_bin_trust_function_creators) | 下一篇：[binlog_error_action](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_error_action)
