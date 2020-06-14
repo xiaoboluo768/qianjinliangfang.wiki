@@ -77,90 +77,280 @@
   * 全局，会话，动态变量，整型值，取值范围1~65535，如果设置该变量值为小于等于0时，默认使用1代替，如果设置为大于65535的值时，使用65535代替
   * 注意：auto_increment_offset的值不能大于步长auto_increment_increment的值，如果设置大于auto_increment_increment的值，则在实际影响自增插入值时会被自动忽略auto_increment_offset的设置，而使用默认值1
 
-##### 1.1.25. sql_mode=''
-##### 1.1.26. read_only=OFF
+##### [1.1.25. sql_mode=''](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sql_mode)
+##### [1.1.26. read_only=OFF](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/read_only)
 ##### 1.1.27. pid_file=/data/mysql/data/localhost.localdomain.pid
+* 指定mysql 进程id存放文件的路径和名称，默认情况下不指定时在datadir下生成一个hostname.pid
+  * 全局变量，只读变量，file name类型
+
 ##### 1.1.28. port=3306
-##### 1.1.29. max_user_connections=0
+* 用于指定TCP/IP连接监听的端口号，在unix或类unix系统中，非root用户启动mysqld时只能指定大于1024的端口号（但可以使用0值），使用root用户启动mysqld才能使用1024以下的端口号
+  * 全局变量，只读变量，整型值，默认值为3306，取值范围：0~65535
+  * 注意：设置为0时，mysqld是直接使用默认的3306端口代替，另外，对于mysql客户端使用-P参数时，如果是走的socket连接（不加-h参数时默认使用socket方式），则mysql客户端会直接忽略-P参数，因为端口是用于TCP/IP方式连接时使用
+
+##### [1.1.29. max_user_connections=0](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/max_user_connections)
 ##### 1.1.30. max_sort_length=1024
-##### 1.1.31. lower_case_table_names=ON
-##### 1.1.32. foreign_key_checks=ON
+* 在进行排序操作时，GROUP BY, ORDER BY, 和 DISTINCT操作都仅仅使用字符串 max_sort_length这个字节长度的前缀 进行比较，而忽略剩下的字节长度部分，当增加这个值时，还需要相应的增加sort_buffer_size参数
+  * 全局，会话，动态参数 ，整型值，取值范围4~8388608字节（8M），默认为1024字节
+
+##### [1.1.31. lower_case_table_names=ON](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/lower_case_table_names)
+##### [1.1.32. foreign_key_checks=ON](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/foreign_key_checks)
 ##### 1.1.33. local_infile=ON
-##### 1.1.34. disabled_storage_engines=''
+* 设置是否允许使用LOAD DATA INFILE语句的LOCAL方式（即LOAD DATA LOCAL INFILE）。 如果该变量被禁用，客户端不能在LOAD DATA语句中使用LOCAL。 虽然此变量的默认值为true，但是LOAD DATA INFILE LOCAL是否实际允许取决于MySQL的编译方式（编译时是否编译支持了local_infile），以及客户端上连接时是否使用了--local-infile选项
+  * 全局变量，动态变量，布尔型，默认值为true
+
+##### [1.1.34. disabled_storage_engines=''](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/disabled_storage_engines)
+
 ##### 1.1.35. skip_show_database=OFF
+* 如果没有SHOW DATABASES权限，则可以防止用户使用SHOW DATABASES语句。 如果您担心用户能够看到不属于用户自己的数据库，那么这个选项默认值可以提高安全性。 如果变量值为ON，SHOW DATABASES语句仅允许具有SHOW DATABASES权限的用户，但该语句会显示所有数据库名称（包括不具有访问权限的数据库名称）。 如果值为OFF，则允许所有用户使用SHOW DATABASES，且仅显示用户具有SHOW DATABASES及其具有访问权限的数据库的名称。 
+  * 全局变量，只读变量，布尔型，默认值为OFF
+
 ##### 1.1.36. skip_grant_tables
+* mysqld启动选项，非system variables，在mysqld启动时跳过加载系统字典库（包括mysql库中的权限字典表、禁止加载用户自定义函数、scheduled events，以及禁止使用install plugin语句安装插件），使用该选项启动mysqld后，任何人都可以免密码登录数据库。要在不重启mysqld的情况下重新加载系统字典库，可以使用如下方法：
+  * shell命令行使用 mysqladmin reload 或 mysqladmin flush-privileges
+  * 连接到mysql server中执行sql：FLUSH PRIVILEGES;
+  * 注意：使用mysql_upgrade命令在更新完成之后会直接刷新系统字典库
+
 ##### 1.1.37. system_time_zone=CST
-##### 1.1.38. secure_file_priv=null
+* 设置mysql server的时区。当服务器启动时，从操作系统继承时区。也可以使用mysqld_safe脚本的--timezone启动选项指定。注意：system_time_zone变量与time_zone变量不同。 虽然它们可能具有相同的值，但是后者用于初始化每个客户端连接的时区。
+  * 全局变量，只读变量，string类型，默认值为从操作系统中继承（操作系统的时区可以使用date命令查看）
+
+##### [1.1.38. secure_file_priv=null](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/secure_file_priv)
+
 ##### 1.1.39. log_timestamps=SYSTEM
+* 此变量控制错误日志信息的时间戳与时区，以及查询日志和慢查询日志写入文件时的时间戳与时区，但不会影响查询日志和慢查询日志写入表中时的时间戳与时区（mysql.general_log，mysql.slow_log）。 从这些表中检索的行中的时间信息可以通过CONVERT_TZ（）函数或通过设置会话time_zone系统变量来转换为本地系统时间戳与时区，允许设置的值有UTC（默认值）和SYSTEM（本地系统时区），时间戳是使用ISO 8601 / RFC 3339格式编写的：YYYY-MM-DDThh：mm：ss.uuuuuuu zone
+  * 全局变量，动态变量，枚举类型，有效值为UTC、SYSTEM，默认值为UTC，5.7.2版本引入，在5.7.2之前时间戳使用的是本地系统时间，而不是UTC
+
 ##### 1.1.40. max_execution_time=0
-##### 1.1.41. slave_exec_mode=STRICT
+* 控制SELECT语句的执行超时（单位为毫秒）。 如果值为0，则表示不启用超时
+  * max_execution_time适用如下： 用于控制会话中执行的SELECT语句的执行超时时间，但不包括MAX_EXECUTION_TIME（N）优化器提示语句，或者当该系统参数设置为0时，该参数失效，表示不控制SELECT超时
+  * max_execution_time适用于只读SELECT语句。存储过程或函数中的SELECT语句会忽略max_execution_time系统参数的值，即存储过程或函数中的SELECT不受该参数的影响
+  * 全局，会话，动态变量，整型值，默认值为0，5.7.8版本引入
+
+##### [1.1.41. slave_exec_mode=STRICT](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_exec_mode)
+
 ##### 1.1.42. offline_mode=OFF
-##### 1.1.43. show_compatibility_56=OFF
+* 控制是否设置服务器为“离线模式”
+  * 离线模式具有以下特点：
+    * 没有SUPER权限的已连接的客户端用户，如果连接不断开，则不影响，如果连接断开则将在下次请求连接时直接断开连接请求，并给出适当的错误返回信息
+    * 具有SUPER权限的的用户没有任何影响
+    * 允许复制从线程继续复制数据，即对内部复制线程没有任何影响
+  * 只有具有SUPER权限的用户才能修改此变量，在离线模式下，拒绝访问的客户端将收到ER_SERVER_OFFLINE_MODE错误(ERROR 3032 (HY000): The server is currently in offline mode)
+  * 全局变量，动态变量，布尔型，默认值为OFF，5.7.5版本引入
+
+##### [1.1.43. show_compatibility_56=OFF](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/show_compatibility_56)
 ##### 1.1.44. tx_read_only=OFF
+* 设置默认事务访问模式
+  * 该变量可以直接在会话中设置，也可以使用SET TRANSACTION语句简介设置（如：set [session|global] transaction isolation level xxx [read write|read only];该语句如果不指定事务访问模式，默认为读写模式，另外,在5.6.35及5.7.17版本中实测，read_only选项设置为ON时，无法控制如临时表的创建和对临时表的DDL、DML等，设置tx_read_only=ON只读事务可以禁止对临时表的DDL操作，但仍然无法针对temporary table禁止DML，另外，tx_read_only设置为ON时，任何存储引擎都无法执行DDL）
+  * 要在启动时设置默认事务访问模式，请使用--transaction-read-only启动选项指定(如：--transaction-read-only=[OFF|ON])
+  * 全局，会话，动态变量，布尔型，5.6.5版本引入，默认值是OFF（代表事务可读/写，默认），设置为ON时代表事务只读，如果事务中有可能导致数据发生变更的语句，则会返回报错信息
+
 ##### 1.1.45. sql_slave_skip_counter=0
+* 在从库上用于跳过来自主库的events，该参数设置的值代表跳过events的个数
+  * 全局变量，动态变量，整型值，虽然该选项可以动态修改，但是修改之后不会立即生效，需要stop slave;start slave;才会生效，每跳过一个events该变量的值就会减一，当跳过指定events个数之后该值将减少为0
+  * 在多源复制拓扑中的slave上使用该变量进行跳过events时，必须指定一个通道号，因为该变量只能用于跳过一个主库的events，不能用于同时跳过多个主库的events，可以在使用set global sql_slave_skip_counter=N语句设置好需要跳过的events数量之后，使用start slave for channel 'channel_name';指定channel号启动，以表示是需要跳过该channel的主库events
+  * 在MySQL 5.7.11版本之前，此选项与基于GTID的复制模式不兼容，并且--gtid-mode = ON时不能将其设置为非零值。但可以使用设置空事务的方式跳过一个事务，在MySQL 5.7.11和更高版本中可以使用该参数来跳过events，对于DDL语句，设置为1即可跳过，但是对于DML语句的事务，可能需要设置为2才能跳过事务。
+
 ##### 1.1.46. old_alter_table=0
+* 控制是否使用旧的方式执行DDL语句
+  * 设置为1时：表示启用此变量，server处理ALTER TABLE操作时不使用优化（online ddl），server使用老的方式：先创建一个临时表，逐行copy数据到临时表，然后将临时表重命名为原始表，然后再删除旧表。在MySQL 5.0及更早版本中使用（注：5.1的innodb插件和5.5中除了创建和删除索引可以使用Fast Index Creation特性之外，其他类型的DDL操作都需要使用copy方式，5.6及其后续的版本中也有少数DDL操作需要使用copy方式）
+  * 全局，会话，动态变量，布尔型，，默认值为OFF
+
 ##### 1.1.47. max_prepared_stmt_count=16382
-##### 1.1.48. key_buffer_size=8M
+* 此变量限制服务器中prepared语句的总数，可用于预防潜在的大量prepared 语句消耗大量内存导致mysqld OOM的DDOS攻击， 如果该值设置为低于当前server中的prepared语句数量，则现有语句执行不受影响，但在当前prepared语句数量大于了该参数的限制值，则就不能再执行prepare语句，直到当前的prepare语句降低到该变量值之下才可以继续执行prepare语句
+  * 全局变量，动态变量，整型值，默认值为16,382，取值范围为0~1048576，将值设置为0时将禁用prepare语句
+  * PS：这里说的prepare语句不是两阶段提交中的prepare，这里说的prepare语句实际上就是一个预编译语句，先把SQL语句进行编译，且可以设定参数占位符（例如：?符号），然后调用时通过用户变量传入具体的参数值，如果一个语句需要多次执行而仅仅只是where条件不同，那么使用prepare语句可以大大减少硬解析的开销，prepare语句有三个步骤，预编译prepare语句，执行prepare语句，释放销毁prepare语句，prepare语句。详见链接：https://dev.mysql.com/doc/refman/5.7/en/sql-syntax-prepared-statements.html
+
+##### [1.1.48. key_buffer_size=8M](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/key_buffer_size)
 ##### 1.1.49. plugin-load='xx.so'
+* 用于在mysql server启动时加载插件库，该配置是mysql server的启动选项，并非system variabless
+  * 该启动选项加载插件是一次性的，重启server之后，下次仍然还需要使用该启动选项才能重新加载插件，这与install plugin命令不同，install plugin命令执行时会在mysql.plugins表中添加一条对应加载库的记录，下次重启server时就直接从该表中读取安装好的库的记录来加载库文件，而无需重新执行install plugin命令
+  * 要注意：如果使用了skip-grant-tables选项，则mysql server在启动时会忽略mysql.plugins表，也就是说此时不会加载库文件，但是，如果使用plugin-load启动选项指定要加载的库文件，即使同时使用了skip-grant-tables选项，也仍然可以加载plugin-load启动选项指定的库文件
+  * 示例：plugin_load = "validate_password.so;rpl_semi_sync_master=semisync_master.so;rpl_semi_sync_slave=semisync_slave.so"
+
 ##### 1.1.50. metadata_locks_hash_instances=64
+* 设置元数据锁集合分成多少个不同的散列表，以便允许高并发场景下不同连接访问不同对象的时使用不同的锁散列，以减少争用。
+  * 在MySQL 5.7.4中，改变了元数据锁的实现机制，使得这个变量不再需要，该变量被弃用，在未来的MySQL版本中将被删除
+  * 全局变量，只读变量，整型值，默认值为8，取值范围为：1~1024
+
 ##### 1.1.51. slave_max_allowed_packet=1G
-##### 1.1.52. default_authentication_plugin=mysql_native_password
+* 此变量设置从库SQL和I/O线程的最大数据包大小，以便在基于行的复制模式中减少因为较大的事务更新产生的数据包大小超过max_allowed_packet的大小而导致复制报错的问题。如果设置此变量，则会立即生效，包括正在运行的所有复制通道
+  * 该全局变量必须是1024字节的正整数倍。 如果将其设置为某个不是1024正整数倍的值，则该值将向下舍入为大于你指定的非法值的下一个1024的倍数的值(例如：将slave_max_allowed_packet设置为0，则mysq会自动更正为1024字节，同时发出设置值被截断的警告信息）
+  * slave_max_allowed_packet变量的值也可以在启动时使用--slave-max-allowed-packet选项来设置。
+  * 全局变量，动态变量，整型值，默认值为1G，取值范围为：1024字节~1GB
+
+##### [1.1.52. default_authentication_plugin=mysql_native_password](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/default_authentication_plugin)
 ##### 1.1.53. tmpdir=/home/mysql/data/mysqldata1/tmpdir
+* 用于临时文件和临时表的目录。 此变量可以设置多个路径（每个路径可以是独立的磁盘，这样就可以在多个物理磁盘之间分配负载）以循环方式使用。多个路径在unix系统上使用冒号分割（:），在WIN上使用分号分割（;） 
+  * 如果MySQL Server为从库，则不应将tmpdir参数执行一个基于内存文件系统的目录上，也不应该指向一个主机重启时会清除数据的目录上。 因为从库重新启动时，会从临时目录下读取一些临时文件用于恢复复制中断之前的一些未完成的操作（例如：未完成的LOAD DATA INFILE操作）。如果MySQL Server重新启动时，它所需要的临时文件在临时目录中丢失，则未完成的操作将恢复失败，报复制失败的错误。 这个时候，可以使用slave_load_tmpdir系统变量为复制单独设置一个在持久化设备上的临时目录。一旦设置该参数之后，将不再使用tmpdir参数指定的路径存放临时文件。
+  * 全局变量，只读变量，值为字符串的路径值，可以设置多个路径，多个路径之间使用冒号分隔(win下使用分号分隔)
+
 ##### 1.1.54. max_allowed_packet=1G
 
 #### 1.2. 连接设置
 ##### 1.2.1. interactive_timeout = 1800
+* 指的是mysql在关闭一个交互的连接之前所要等待的秒数(交互连接如mysql gui tool中的连接)
+  * 全局，会话变量，动态变量，默认值为28800（8个小时），整型值
+
 ##### 1.2.2. wait_timeout = 1800
+* 指的是MySQL在关闭一个非交互的连接之前所要等待的秒数
+  * 全局，会话变量，动态变量，默认值为28800（8个小时），整型值。
+
 ##### 1.2.3. lock_wait_timeout = 1800
+* MDL元数据锁的超时时间
+  * 注意，凡是需要获取MDL锁的操作都受到这个超时参数的影响，不单单是DDL语句，包含在表上的DML、DDL操作，以及视图、存储过程、存储函数、lock tables，flush table with read lock、handler语句等。但不适用于隐式访问系统表的语句（但适用于使用select、update显式访问系统表的语句），如：grant和revoke等
+  * 该参数不适用于延迟插入的语句，因为发起延迟插入的会话并不会收到超时的通知。
+  * 全局，会话变量，动态变量，默认值为31536000(一年)，整型值，取值范围1~31536000，单位秒
+
 ##### 1.2.4. skip_name_resolve = 1
+* 设置是否跳过域名解析，只使用IP和localhost作为主机地址
+  * 如果为OFF，则mysqld在检查客户端连接时会使用DNS解析主机名(会优先使用/etc/hosts中的记录进行解析，如果不存在对应的记录，就会走DNS查找，如果DNS查找失败)。 如果为ON，则mysqld只使用IP解析客户端。 在这种情况下，授权表中的所有主机列值必须为IP地址或localhost
+  * 全局变量，只读变量，布尔型，默认值为OFF
+
 ##### 1.2.5. max_connections = 512
+* 此参数控制允许连接到mysql的最大数量，默认是151，如果状态变量connect_errors_max_connections不为零，并且一直在增长，就说明不断有连接请求因为数据库连接达到最大 允许而连接失败，应该考虑增大max_connections参数的值，另外，由于每个session操作数据库表时都要占用文件描述符，数据库连接本身也要占用文件描述符，因此在调整这个参数时，也要对应调整操作系统的open-files-limit设置。建议设置为历史最高位的80%,太大了容易导致所有连接卡死。注意：这个参数完全控制不具有super权限的用户的并发连接数，另外mysql还为具有super权限的用户额外预留了一个连接。即mysql的最大连接数其实是：max_connections+1
+  * 全局变量，动态变量，整型值，默认为151，取值范围为1~100000
+
 ##### 1.2.6. max_connect_errors = 1000000
+* 如果一个主机连续登录mysql失败超过这个参数（如果在没有超过这个次数之后重试连接成功过一次，那么就会重置错误计数器），则server断拒绝这个主机继续尝试登录，可以用flush hosts命令刷新这个登录失败的主机记录，并调整这个参数的大小避免这种情况的发生
+  * 全局变量，动态变量，整型值，默认值为100，64位平台取值范围为1~18446744073709551615
+
 ##### 1.2.7. net_write_timeout=60
+* 客户端向server端请求数据后，server端返回client所需数据并在向client端发送数据时（server端向客户端写入数据时），如果一个数据包写入客户端之后，客户端没有响应，那么server端会等待该参数定义的时长，如果超过这个时长后客户端还没有给出响应，那么server端将断开client连接。这与net_read_timeout参数的作用类似
+  * 全局，会话，动态变量，整型值，最小值为1，默认值为60
+
 ##### 1.2.8. net_retry_count=10
+* 设置在通信端口上的读取或写入中断时，重试多次放弃之后仍然失败就放弃。由于FreeBSD系统内部中断信号会发送到所有线程，因此在FreeBSD操作系统上该变量的值应该设置一个较高的值
+  * 全局，会话，动态变量，整型值，默认值为10，64位平台取值范围为：1~18446744073709551615
+
 ##### 1.2.9. net_read_timeout=30
+* 设置client向server端写入数据时（server端向客户端读取数据），如果server端读取一个数据包client端超过net_read_timeout定义的时间没有响应，则断开client连接。这与net_write_timeout参数作用类似
+  * 全局，会话，动态变量，整型值，最小值为1，默认值为30
+
 ##### 1.2.10. net_buffer_length=65535
+* 设置每个客户端会话线程相关的连接缓冲区和结果集缓冲区初始大小， 两个缓冲区在连接创建开始就设置为net_buffer_length变量给出的大小，后续根据需要可动态放大到max_allowed_packet系统变量指定的字节大小， 每个SQL语句执行完成之后，结果集缓冲区自动缩小到net_buffer_length变量指定的大小
+  * 该变量通常不应该更改，但是如果内存很少，则可以将其设置小一些
+  * 全局变量，会话变量（会话级别为只读变量），动态变量，整型值，默认值为16K，取值范围为：1024~1048576字节（1K~1M）
+
 ##### 1.2.11. skip_networking=OFF
+* 设置是否跳过TCP/IP连接方式，如果服务器仅允许本地（非TCP/IP）连接，则设置此选项为ON。 在Unix上，本地连接使用Unix套接字文件。 在Windows上，本地连接使用命名管道或共享内存。设置仅允许本地连接时，使用--skip-networking启动选项或者在配置文件中将此变量设置为ON
+  * 全局变量，只读变量，布尔型，默认值为OFF
 
 #### 1.3. 表缓存性能设置
-##### 1.3.1. table_open_cache = 4096
-##### 1.3.2. table_definition_cache = 4096
+##### [1.3.1. table_open_cache = 4096](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/table_open_cache)
+##### [1.3.2. table_definition_cache = 4096](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/table_definition_cache)
 ##### 1.3.3. table_open_cache_instances = 32
+* table_open_cache实例的数量，5.6.6版本新增，默认情况下，table_open_cache_instances 的值为1，表示只有一个table_open_cache实例，此时，DML、DDL语句访问表时，需要把整个table_open_cache实例锁住，可以通过table_open_cache_instances设置大于1的值来将table_open_cache划分为多个实例。这样DML访问就不需要把所有的table_open_cache实例锁住，在一些场景下可以提高性能。但DDL语句仍然会把所有的table_open_cache实例锁住。
+  * 默认值为1（在MySQL 5.7.8及其之后的版本中默认值为16），整型值，全局变量，只读变量，取值范围为1~64
 
 #### 1.4. session相关的内存设置
-##### 1.4.1. read_buffer_size = 16M
+##### [1.4.1. read_buffer_size = 16M](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/read_buffer_size)
 ##### 1.4.2. read_rnd_buffer_size = 32M
-##### 1.4.3. sort_buffer_size = 32M
-##### 1.4.4. tmp_table_size = 64M
+* MyISAM表排序缓存的缓存大小（注意，是key-sorting索引排序），如果需要对Myisam表做排序，可以增大read_rnd_buffer_size改善性能，这个变量同样的每会话独占，也不能设置太大。
+  * 该变量控制的buffer在从任何存储引擎读取数据的时候，都会用于缓存读取的数据，包括MRR优化特性也会使用
+  * 全局，会话变量，动态变量，默认值为256K，最大值为2G，整型值。取值范围1~2147483647字节（2G）
+
+##### [1.4.3. sort_buffer_size = 32M](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sort_buffer_size)
+##### [1.4.4. tmp_table_size = 64M](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/tmp_table_size)
 ##### 1.4.5. max_heap_table_size=64M
-##### 1.4.6. join_buffer_size = 32M
-##### 1.4.7. thread_cache_size = 64
+* 默认是16M，可以根据需要加大，在定义内存表时，可以使用max_rows子句指定表的最大行数来约定内存表的数据量。该参数是用于控制用户创建的内存表的数据大小。
+  * 设置此变量不会影响任何现有的MEMORY表，除非使用如CREATE TABLE或使用ALTER TABLE或TRUNCATE TABLE语句重新创建表、修改表结构或清空表数据。 服务器重新启动也会将现有MEMORY表的数据最大大小限制设置为全局max_heap_table_size值。
+  * 此变量也与tmp_table_size结合使用以限制内部内存表的大小。如果设置与tmp_table_size大小不一样，则控制内部内存临时表以较小的为准。
+  * 全局变量，会话变量，动态变量，64位版本默认值为16M，整型值。取值范围为：16384~1844674407370954752字节
+
+##### [1.4.6. join_buffer_size = 32M](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/join_buffer_size)
+##### [1.4.7. thread_cache_size = 64](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/thread_cache_size)
 
 #### 1.5. 日志设置
 ##### 1.5.1. slow_query_log = 1
+* 打开、关闭慢查询日志功能
+  * 参数slow_query_log_file可设置慢查询日志路径和文件名，如果不设置，则默认在datadir目录下命名为hostname-slow.log
+  * 参数log_output控制慢查询日志的输出路径。默认为FILE，如果慢查询日志功能打开，则记录到文件，NONE值表示文件和表都不记录，TABLE表示记录到表（slow_log表），注意，log_output参数也同时控制普通查询日志的输出，关于查询日志的相关说明参考general_log参数
+  * 全局变量，动态变量，默认为OFF，布尔型。不建议在生产环境打开，在排查问题时可以在session级别打开。
+
 ##### 1.5.2. log_queries_not_using_indexes = 1
+* 控制没有使用索引的Query是否也计入慢查询日志。全局变量，动态变量，默认为OFF，布尔型值。测试环境可以开启，线上环境不建议开启，因为开启之后，像set,commit之类的没有用到索引的SQL都会进行记录
+
 ##### 1.5.3. log_slow_admin_statements = 1
+* 控制是否把管理语句慢的也计入慢查询日志，这个参数打开可能导致一些没有意义的sql被记录到慢日志里。线上环境不建议开启，排查问题时可以临时打开。全局变量，动态变量，默认为OFF，布尔型值。
+
 ##### 1.5.4. log_slow_slave_statements = 1
+* 控制是否把从库执行慢的语句也计入从库的慢查询日志中。全局变量，动态变量，默认为OFF，布尔型值。设置这个变量不会立即生效，需要重启当前的slave线程，或者对于5.7.x的版本对后续启动的复制通道生效。
+
 ##### 1.5.5. expire_logs_days = 90
+* 设置二进制日志的过期天数，过了指定天数的日志将被自动删除，可动态修改
+  * 如果设置了非0值，则在mysqld启动和日志刷新时，可能执行清理超过定义天数的binlog file
+  * 全局变量，动态变量，默认值为0（代表不会自动清理binlog），整型值，取值范围为0~99
+
 ##### 1.5.6. long_query_time = 2
-##### 1.5.7. binlog_rows_query_log_events = 1
+* 定义执行时间超过多少秒的查询会被记录到慢查询日志中，如果一个查询花费的时间超过这么多秒，服务器会增加Slow_queries状态变量。 如果启用了慢查询日志功能，则将该查询记录到慢查询日志文件。 此值是实时测量的，而不是CPU时间，long_query_time的最小值和默认值分别为0和10。 该值的精度可以到微秒。但 对于记录到文件的慢日志，写入内容包括微秒部分的时间。 对于记录到表的慢日志，只写入整数倍; 微秒部分被忽略(注意：经测试，从MySQL 5.7.x 版本开始计入慢查询日志表中的执行时间与计入到慢查询日志文件中的时间单位一样，包含了微妙部分，在MySQL 5.6.x及其之前的版本中计入慢查询日志表中的时间单位才是记录单位为秒的整型值。例如：5.6及其之前的版本中记录慢查询执行时间的格式为00:00:00，而在5.7及其之后的版本中记录的时间格式为00:00:00.000000)。
+  * 全局，会话，动态变量，默认值10，最小值0，没有最大值限制，numeric类型。取值范围：0~无穷大
+
+##### [1.5.7. binlog_rows_query_log_events = 1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_rows_query_log_events)
 ##### 1.5.8. log_slave_updates = 1
-##### 1.5.9. general_log=0
+* 将master传输过来的变更操作，再次记录成本地binlog，用于做二次复制，当做中继分发节点，但是要注意，从库中记录的这个binlog与主库中的binlog内容格式不一样，从库中的binlog包含了主库和从库的server-id，为了防止复制的循环重复执行。在GTID复制模式下，所有数据库都要开启log_slave_updates参数，是因为为了方便快速同步数据，如果涉及到切换，那么可以快速地把二进制日志进行同步（因为所有服务器都有记录完整的binlog）
+  * 全局变量，只读变量，默认值为false，布尔型值
+  * 注：该参数在5.7.x版本中如果关闭，备库在复制重放来自主库的事务时，每一个事务提交时都会实时更新mysql.gtid_executed表
+
+##### [1.5.9. general_log=0](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/general_log)
+
 ##### 1.5.10. log_bin=mysql-bin
+* 此变量控制是否开启对二进制日志的日志记录功能。 默认值为1（做日志记录）。 用于在会话级别临时开关binlog记录功能，如果要更改当前会话的日志记录，请更改此变量的会话值。 用户必须具有设置此变量的SUPER权限
+  * 在MySQL 5.6及其之后的版本中，不可能在事务或子查询中设置@@ session.sql_log_bin。
+  * 会话变量，动态变量，布尔型，默认值为ON，该变量要使得binlog记录功能生效，必须打开log_bin参数，否则就算sql_log_bin=ON也不会记录binlog。
+
 ##### 1.5.11. sql_log_bin=ON
+* 此变量控制是否开启对二进制日志的日志记录功能。 默认值为1（做日志记录）。 用于在会话级别临时开关binlog记录功能，如果要更改当前会话的日志记录，请更改此变量的会话值。 用户必须具有设置此变量的SUPER权限
+  * 在MySQL 5.6及其之后的版本中，不可能在事务或子查询中设置@@ session.sql_log_bin。
+  * 会话变量，动态变量，布尔型，默认值为ON，该变量要使得binlog记录功能生效，必须打开log_bin参数，否则就算sql_log_bin=ON也不会记录binlog。
+
 ##### 1.5.12. log_bin_index=/data/mysql/data/mysql-bin.index
-##### 1.5.13. log_syslog_tag=
+* binlog索引文件的路径+名称，索引文件中存放着binlog文件的路径和名称(log_bin如何定义路径，这个索引文件中就如何存放binlog路径，如：log_bin只定义了mysql-bin，则那么index文件中记录的就是./mysql-bin.000001这样的记录条目，如果log_bin定义的是/path/mysql-bin，则index文件中记录的就是/path/mysql-bin.000001这样的记录条目
+  * 全局变量，只读变量，默认值为datadir + log_bin定义的前缀+index
+
+##### [1.5.13. log_syslog_tag](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/log_syslog_tag)
 ##### 1.5.14. log_syslog=OFF
+* 设置是否将错误日志输出写入syslog（在Unix和类Unix系统上）或事件日志（在Windows上）。
+  * 全局变量，动态变量，布尔型值，在Unix和Unix系统上，该变量默认为OFF，在Windows上，事件日志输出默认启用，这与旧的MySQL版本一致
+
 ##### 1.5.15. log_syslog_include_pid=ON
-##### 1.5.15. log_error=/data/mysql/data/error.log
+* 在syslog中写入错误日志信息时，是否同时写入mysql server的进程ID，该变量需要在log_syslog=ON时才生效
+  * 全局变量，动态变量，布尔值，默认值为ON
+
+##### [1.5.15. log_error=/data/mysql/data/error.log](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/log_error)
 ##### 1.5.16. log_error_verbosity=3
-##### 1.5.17. log_warnings=
-##### 1.5.18. log_output=FILE
+* 此变量控制错误日志的详细等级，将error，warnings，note(info)消息写入错误日志中。
+  * 有效值如下：
+    * 1：仅记录error信息到错误日志中
+    * 2：记录error和warning信息到错误日志中
+    * 3：记录error、warning、note（info）信息到错误日志中
+  * 全局变量，动态变量，整型值，默认值为3，5.7.2版本引入
+  * PS：在5.7.2版本之前使用log_warnings系统变量
+
+##### [1.5.17. log_warnings](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/log_warnings)
+##### [1.5.18. log_output=FILE](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/log_output)
 ##### 1.5.19. min_examined_row_limit=0
+* 当一个查询语句在存储引擎中检查的数据行数超过了这个变量设置的行数时，该语句就会被记录到慢查询中，默认情况下，该变量为0，表示不限制返回记录数量
+  * 全局会话变量，动态变量，整型值，默认值为0，取值范围：32位平台为0~4294967295，64位平台为0~18446744073709551615
+
 ##### 1.5.20. log_short_format=1
+* 用于控制慢查询的长度，这是mysqld的启动选项，不是系统参数，启用该参数之后，会使得慢查询日志记录更少的信息
+  * mysqld启动选项，布尔型，默认值为FALSE
+
 ##### 1.5.21. log_throttle_queries_not_using_indexes=0
+* 如果启用log_queries_not_using_indexes参数，则log_throttle_queries_not_using_indexes变量如果同时启用，则log_throttle_queries_not_using_indexes变量设置的值会限制每60秒内可写入慢查询日志的查询语句次数。默认值为0（默认值）表示“无限制”
+  * 全局变量，动态变量，整型值，默认值为0，取值范围为int类型的有效值范围
+
 ##### 1.5.22. transaction_write_set_extraction=XXHASH64
-##### 1.5.23. binlog_transaction_dependency_tracking=COMMIT_ORDER
+* 定义用于生成与写入事务关联的哈希算法。 在组复制架构中，哈希值将用于分布式冲突检测和处理。所以64位系统上运行组复制架构，建议将其设置为XXHASH64，以避免不必要的哈希冲突导致用户事务认证失败回滚
+  * 全局，会话变量，动态变量，枚举类型，默认值为OFF，MySQL 5.7.6版本引入，5.7.13版本之前有效值为OFF、MURMUR32，5.7.13及其之后的版本有效值为OFF、MURMUR32、XXHASH64
+  * 注意：当binlog_transaction_dependency_tracking系统变量设置为WRITESET或WRITESET_SESSION值时，transaction_write_set_extraction不能修改，也不能设置为OFF，只能使用MURMUR32、XXHASH64值(MySQL 8.0.2及其以上版本默认值为XXHASH64)
+
+##### [1.5.23. binlog_transaction_dependency_tracking=COMMIT_ORDER](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_transaction_dependency_tracking)
 ##### 1.5.24. binlog_transaction_dependency_history_size=25000
+* 设置最近发生数据修改的事务在内存中保存的用于计算hash值的最大数据行数，达到上限之后，历史记录将被清除
+  * 全局变量，动态变量，整型值，默认值为25000，取值范围为：1~1000000，MySQL 5.7.22版本引入
+  * PS：请根据数据库配置高低设置 binlog_transaction_dependency_history_size，性能有富余的实例可以适当调大该参数，找到更小的 commit parent，提高备库回放并行度。内存和CPU紧张的实例最好避免在 WriteSet上消耗太多资源。binlog_transaction_dependency_history_size 过大，不光消耗内存，还会降低冲突查询的效率
 
 #### 1.6. innodb引擎设置
 ##### 1.6.1. innodb_buffer_pool_size = 160G
