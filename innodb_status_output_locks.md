@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_status_output](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_status_output) | 下一篇：[innodb_table_locks](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_table_locks)
