@@ -12,4 +12,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[gtid_purged](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/gtid_purged) | 下一篇：[gtid_executed](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/gtid_executed)
