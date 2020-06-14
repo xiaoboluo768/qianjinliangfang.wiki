@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[tmp_table_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/tmp_table_size) | 下一篇：[join_buffer_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/join_buffer_size)
