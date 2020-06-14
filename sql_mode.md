@@ -47,4 +47,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[auto_increment_increment](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/auto_increment_increment) | 下一篇：[read_only](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/read_only)
