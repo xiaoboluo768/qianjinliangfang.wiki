@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_stats_persistent](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_stats_persistent) | 下一篇：[innodb_stats_transient_sample_pages](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_stats_transient_sample_pages)
