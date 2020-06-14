@@ -3,4 +3,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[slave_preserve_commit_order](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_preserve_commit_order) | 下一篇：[binlog_checksum](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_checksum)
