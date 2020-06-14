@@ -482,9 +482,9 @@
 ##### [1.7.13. binlog_row_image=minimal](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_row_image)
 ##### 1.7.14. max_binlog_cache_size=4G
 * 设置事务语句的总的最大binlog缓存大小，最小值为4096.最大可能值为16EB（exabytes），默认值为最大值，全局变量，动态变量，整型值。 最大推荐值为4GB; 这是由于MySQL目前二进制日志的position不能大于4GB
-  * 全局变量，动态变量，整型值，取值范围：4096~18446744073709551615（4K~16EB），默认值为最大值
+  * 全局变量，动态变量，整型值，取值范围：4096\~18446744073709551615（4K\~16EB），默认值为最大值
 
-#####[ 1.7.15. binlog_cache_size=32K](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_cache_size)
+##### [ 1.7.15. binlog_cache_size=32K](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_cache_size)
 ##### 1.7.16. binlog_stmt_cache_size=32K
 * 设置非事务语句的binlog cache大小。 如果server支持事务性存储引擎，并且启用了二进制日志（--log-bin选项），则为每个客户端分配独立的事务和非事务语句binlog高速缓存（所有客户端的总的非事务语句binlog cache大小由变量max_binlog_stmt_cache_size控制，如果超过这个大小时会报错）。 如果在事务期间经常使用大的非事务性语句，则可以增加此高速缓存大小以获得更好的性能。 观察Binlog_stmt_cache_use和Binlog_stmt_cache_disk_use状态变量的大小，如果Binlog_stmt_cache_disk_use经常被使用到，则可以调整此变量的大小。 
   * 全局变量，动态变量，默认值为32K，整型值
