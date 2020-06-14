@@ -74,4 +74,4 @@ root@192.168.2.107 Sat Apr 15 11:50:56 2017 11:50:56 [employees]>show index from
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_stats_on_metadata](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_stats_on_metadata) | 下一篇：[innodb_stats_persistent_sample_pages](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_stats_persistent_sample_pages)
