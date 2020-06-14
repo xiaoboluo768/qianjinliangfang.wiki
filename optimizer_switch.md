@@ -15,16 +15,16 @@
 |索引条件下推|index_condition_pushdown|控制是否开启索引条件下推|ON|
 |索引扩展|use_index_extensions|控制是否开启索引扩展优化|ON|
 |索引合并|index_merge|控制是否开启所有的索引合并优化特性|ON|
- ||index_merge_intersection|控制是否开启索引合并交集查询优化|ON|
- ||index_merge_sort_union|控制是否开启索引合并排序联合查询优化|ON|
- ||index_merge_union|控制是否开启索引合并联合查询优化|ON|
+||index_merge_intersection|控制是否开启索引合并交集查询优化|ON|
+||index_merge_sort_union|控制是否开启索引合并排序联合查询优化|ON|
+||index_merge_union|控制是否开启索引合并联合查询优化|ON|
 |多范围读取|mrr|控制是否开启多范围读取优化策略|ON|
- ||mrr_cost_based|如果mrr = on，则该子选项控制是否开启基于成本的MRR优化策略| ON|
+||mrr_cost_based|如果mrr = on，则该子选项控制是否开启基于成本的MRR优化策略| ON|
 |半连接|semijoin|控制是否开启所有半连接查询优化策略|ON|
- ||firstmatch|控制是否开启半连接FirstMatch优化策略|ON|
- ||loosescan|控制是否开启半连接LooseScan优化策略（不要与用于GROUP BY的LooseScan混淆，这里的是用于semijoin查询的LooseScan）|ON|
+||firstmatch|控制是否开启半连接FirstMatch优化策略|ON|
+||loosescan|控制是否开启半连接LooseScan优化策略（不要与用于GROUP BY的LooseScan混淆，这里的是用于semijoin查询的LooseScan）|ON|
 |物化子查询|materialization|控制是否开启物化查询（包括半连接物化查询）|ON|
- ||subquery_materialization_cost_based|控制是否开启基于成本的物化子查询选择|ON|
+||subquery_materialization_cost_based|控制是否开启基于成本的物化子查询选择|ON|
 
 
   * 控制查询优化器优化行为的参数（>=5.7.8版本）
