@@ -33,4 +33,4 @@ mysql >flush tables;
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[lock_wait_timeout](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/lock_wait_timeout) | 下一篇：[table_definition_cache](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/table_definition_cache)
