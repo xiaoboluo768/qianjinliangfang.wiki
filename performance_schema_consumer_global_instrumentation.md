@@ -1,0 +1,6 @@
+* 在mysql server启动时是否就开启全局表（如：mutex_instances、rwlock_instances、cond_instances、file_instances、users、hostsaccounts、socket_summary_by_event_name、file_summary_by_instance、file_summary_by_event_name、objects_summary_global_by_type、memory_summary_global_by_event_name、table_lock_waits_summary_by_table、table_io_waits_summary_by_index_usage、table_io_waits_summary_by_table、events_waits_summary_by_instance、events_waits_summary_global_by_event_name、events_stages_summary_global_by_event_name、events_statements_summary_global_by_event_name、events_transactions_summary_global_by_event_name ）的记录功能，启动之后也可以在setup_consumers表中使用UPDATE语句进行动态配置，注意，如果全局级别的配置没有打开，更低级别的表记录功能也会被关闭
+  * 启动选项，不是system variables
+
+------
+
+上一篇：[]() | 下一篇：[]()
