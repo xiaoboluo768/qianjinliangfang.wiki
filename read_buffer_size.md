@@ -10,4 +10,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[table_definition_cache](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/table_definition_cache) | 下一篇：[sort_buffer_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sort_buffer_size)
