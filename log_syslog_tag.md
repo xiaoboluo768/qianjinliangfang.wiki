@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[general_log](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/general_log) | 下一篇：[log_error](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/log_error)
