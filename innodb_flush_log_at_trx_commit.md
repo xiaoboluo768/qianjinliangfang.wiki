@@ -12,4 +12,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_fast_shutdown](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_fast_shutdown) | 下一篇：[innodb_force_recovery](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_force_recovery)
