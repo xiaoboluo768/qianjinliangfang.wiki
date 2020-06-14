@@ -3,4 +3,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[slow_query_log](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slow_query_log) | 下一篇：[binlog_rows_query_log_events](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_rows_query_log_events)
