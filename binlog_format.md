@@ -23,4 +23,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[enforce_gtid_consistency](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/enforce_gtid_consistency) | 下一篇：[max_binlog_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/max_binlog_size)
