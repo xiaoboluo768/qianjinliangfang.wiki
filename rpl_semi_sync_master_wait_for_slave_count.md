@@ -3,4 +3,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[rpl_semi_sync_master_wait_no_slave](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/rpl_semi_sync_master_wait_no_slave) | 下一篇：[rpl_semi_sync_master_wait_point](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/rpl_semi_sync_master_wait_point)
