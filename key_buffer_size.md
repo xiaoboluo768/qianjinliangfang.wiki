@@ -8,4 +8,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[sql_slave_skip_counter](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sql_slave_skip_counter) | 下一篇：[plugin_load](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/plugin_load)
