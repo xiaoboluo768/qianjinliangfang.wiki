@@ -17,4 +17,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_default_row_format](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_default_row_format) | 下一篇：[innodb_online_alter_log_max_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_online_alter_log_max_size)
