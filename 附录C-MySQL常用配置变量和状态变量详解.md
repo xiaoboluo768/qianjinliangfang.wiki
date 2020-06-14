@@ -2022,3 +2022,7 @@ performance_schema_max_file_handles
 ##### 2.22.14. Rpl_semi_sync_slave_status
 * 半同步复制当前是否在从库上正常运行。如果插件已启用且从I/O线程正在运行，则此状态变量值为ON，否则为OFF
   * 仅当安装了从库端半同步复制插件时此变量才可用
+
+------
+
+上一篇：[ROW OPERATIONS](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/ROW-OPERATIONS) | 下一篇：[transaction_isolation](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/transaction_isolation)
