@@ -6,4 +6,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[binlog_cache_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_cache_size) | 下一篇：[slave_rows_search_algorithms](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_rows_search_algorithms)
