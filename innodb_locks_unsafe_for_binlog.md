@@ -8,4 +8,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_lock_wait_timeout](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_lock_wait_timeout) | 下一篇：[innodb_max_dirty_pages_pct_lwm](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_max_dirty_pages_pct_lwm)
