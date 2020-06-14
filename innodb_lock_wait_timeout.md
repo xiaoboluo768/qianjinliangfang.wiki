@@ -6,4 +6,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_force_recovery](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_force_recovery) | 下一篇：[innodb_locks_unsafe_for_binlog](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_locks_unsafe_for_binlog)
