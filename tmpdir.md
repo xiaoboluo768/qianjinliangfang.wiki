@@ -4,4 +4,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[default_authentication_plugin](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/default_authentication_plugin) | 下一篇：[lock_wait_timeout](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/lock_wait_timeout)
