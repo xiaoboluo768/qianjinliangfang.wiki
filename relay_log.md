@@ -6,4 +6,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[server_id](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/server_id) | 下一篇：[gtid_next](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/gtid_next)
