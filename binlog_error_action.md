@@ -4,4 +4,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[binlog_checksum](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_checksum) | 下一篇：[server_id](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/server_id)
