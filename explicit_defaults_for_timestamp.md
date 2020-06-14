@@ -12,4 +12,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[default_storage_engine](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/default_storage_engine) | 下一篇：[sql_safe_updates](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sql_safe_updates)
