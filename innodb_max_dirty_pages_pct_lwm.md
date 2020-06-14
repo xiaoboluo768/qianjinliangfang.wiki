@@ -7,4 +7,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_locks_unsafe_for_binlog](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_locks_unsafe_for_binlog) | 下一篇：[innodb_sort_buffer_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_sort_buffer_size)
