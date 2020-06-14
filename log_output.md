@@ -7,4 +7,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[log_warnings](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/log_warnings) | 下一篇：[binlog_transaction_dependency_tracking](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_transaction_dependency_tracking)
