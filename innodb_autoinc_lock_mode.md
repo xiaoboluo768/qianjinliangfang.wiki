@@ -12,4 +12,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_thread_concurrency](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_thread_concurrency) | 下一篇：[innodb_data_file_path](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_data_file_path)
