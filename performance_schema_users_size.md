@@ -5,4 +5,6 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[performance_schema_setup_objects_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_setup_objects_size) | 
+
+下一篇：[performance_schema_consumer_global_instrumentation](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_consumer_global_instrumentation)
