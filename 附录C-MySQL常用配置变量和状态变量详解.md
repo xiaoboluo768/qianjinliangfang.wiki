@@ -490,36 +490,71 @@
   * 全局变量，只读变量，directory name类型，5.6.3引入，5.6.x版本中默认值为 . 号，代表datadir目录，5.7.7及其之前的5.7.x版本也默认为 . 号，5.7.8及其之后的版本中没有默认值（它为NULL，但是show variables出来是一个./值）。 如果未指定路径，则在datadir定义的MySQL数据目录中创建undo表空间
 
 ##### [1.6.45. innodb_undo_logs=128](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_undo_logs)
-##### 1.6.46. innodb_undo_tablespaces=0
-##### 1.6.47. innodb_stats_method=nulls_equal
+##### [1.6.46. innodb_undo_tablespaces=0](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_undo_tablespaces)
+##### [1.6.47. innodb_stats_method=nulls_equal](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_stats_method)
 ##### 1.6.48. innodb_stats_auto_recalc=ON
-##### 1.6.49. innodb_stats_include_delete_marked=OFF
-##### 1.6.50. innodb_stats_on_metadata=OFF
-##### 1.6.51. innodb_stats_persistent=ON
-##### 1.6.52. innodb_stats_persistent_sample_pages=20
-##### 1.6.53. innodb_stats_transient_sample_pages=8
-##### 1.6.54. innodb_page_size=16384
-##### 1.6.55. innodb_page_cleaners=1
+* innodb引擎表中的数据发生显着变化后会自动重新计算持久性统计信息。触发阈值是表中行数据的10％发生了变化。要使得自动更新持久化统计信息生效，必须启用innodb_stats_persistent系统参数，启用innodb_stats_persistent之后所有表的统计信息都会自动重新计算，当然在innodb_stats_persistent变量未启用时，可以显式通过在CREATE TABLE或ALTER TABLE语句中指定STATS_PERSISTENT = 1来指定表需要执行自动统计信息重新计算。采样生成统计信息的采样页数由innodb_stats_persistent_sample_pages系统参数控制
+  * 全局变量，动态变量，布尔值，默认值为ON
+
+##### [1.6.49. innodb_stats_include_delete_marked=OFF](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_stats_include_delete_marked)
+##### [1.6.50. innodb_stats_on_metadata=OFF](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_stats_on_metadata)
+##### [1.6.51. innodb_stats_persistent=ON](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_stats_persistent)
+##### [1.6.52. innodb_stats_persistent_sample_pages=20](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_stats_persistent_sample_pages)
+##### [1.6.53. innodb_stats_transient_sample_pages=8](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_stats_transient_sample_pages)
+##### [1.6.54. innodb_page_size=16384](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_page_size)
+##### [1.6.55. innodb_page_cleaners=1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_page_cleaners)
 ##### 1.6.56. innodb_deadlock_detect=ON
-##### 1.6.57. innodb_change_buffering=all
+* 此系统参数用于控释是否禁用死锁检测。
+  * 在高并发系统上，当许多线程等待同一个锁时，死锁检测可能导致速度减慢。有时，禁用死锁检测可能会加快多线程并发访问速度，并且在发生死锁时依靠innodb_lock_wait_timeout系统参数设置进行事务回滚（事务获取锁超过这个时间时，发生的超时回滚，可能还需要打开参数innodb_rollback_on_timeout=ON）
+  * 全局变量，动态变量，布尔型，默认值为ON
+
+##### [1.6.57. innodb_change_buffering=all](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_change_buffering)
 ##### 1.6.58. innodb_max_undo_log_size=1073741824
+* 定义undo log表空间触发自动收缩的触发阈值大小。如果undo表空间超过该阈值，则当启用innodb_undo_log_truncate启用时，超过该阀值大小的undo logs文件被标记为可以truncate
+  * 全局变量，动态变量，整型值，默认值为1024 MiB（1073741824 bytes），最小值为10M，取值范围为：10485760~2**64-1字节，5.7.5版本引入
+
 ##### 1.6.59. innodb_purge_rseg_truncate_frequency=128
-##### 1.6.60. innodb_purge_batch_size=300
-##### 1.6.61. innodb_max_purge_lag=0
+* 定义purge线程的清除系统释放回滚段的频率，undo log表空间在其对应的回滚段被释放之前是不能被回收的。默认情况下，清除系统会在回滚段被调用128次之后执行一次释放回滚段操作（回滚段默认为128个，用完了需要释放不需要的回滚段）， 减少innodb_purge_rseg_truncate_frequency值会增加清除线程释放回滚段的频率，innodb_purge_rseg_truncate_frequency在innodb_undo_log_truncate为ON时才生效，用于配合innodb_undo_log_truncate变量以怎样的频率来做undo log的自动回收。
+  * 全局变量，动态变量，整型值，取值范围为：1~128，默认值为128，5.7.5版本引入
+
+
+##### [1.6.60. innodb_purge_batch_size=300](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_purge_batch_size)
+##### [1.6.61. innodb_max_purge_lag=0](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_max_purge_lag)
 ##### 1.6.62. innodb_max_purge_lag_delay=0
-##### 1.6.63. innodb_default_row_format=dynamic
+* 指定由innodb_max_purge_lag系统参数指定阀值触发的延迟执行后的最大延迟时间（以毫秒为单位）。 非零值表示延迟指定值大小的时间之后不再延迟DML操作，对比值是基于innodb_max_purge_lag的值的公式计算出的延迟周期的上限。 默认为零表示延迟时间间隔没有上限
+  * 全局变量，动态变量，整型值，默认值为0，最小值为0，无最大上限
+
+##### [1.6.63. innodb_default_row_format=dynamic](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_default_row_format)
 ##### 1.6.64. innodb_flush_sync=ON
+* 开启该参数时，在做checkpoint时，发生IO突增时，回忽略innodb_io_capacity设置的值，即全速IO做checkpoint
+  * 全局变量，动态变量，布尔型，默认值为ON，5.7.8版本引入
+
 ##### 1.6.65. innodb_numa_interleave=ON
-##### 1.6.66. innodb_read_only=OFF
+* 控制是否启用NUMA交错内存策略来分配InnoDB缓冲池。当启用innodb_numa_interleave时，对于mysqld进程，NUMA内存策略设置为MPOL_INTERLEAVE，在分配InnoDB缓冲池之后，NUMA内存策略设置为MPOL_DEFAULT。 要使innodb_numa_interleave选项，默认情况下二进制包里边是没有编译进这个参数的。也就是说，要使用这个系统参数，MySQL必须在支持NUMA的Linux系统上指定NUMA选项进行编译，以支持该选项
+  * 从MySQL 5.7.17开始，使用CMake编译时会基于当前平台是否支持NUMA来自动设置默认的WITH_NUMA值
+  * 全局变量，只读变量，布尔型，默认值为OFF，5.6.27版本引入
+
+##### [1.6.66. innodb_read_only=OFF](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_read_only)
 ##### 1.6.67. innodb_online_alter_log_max_size=134217728
-##### 1.6.68. innodb_tmpdir='/path/'
+* 指定在InnoDB表 online DDL操作期间用于保存并行DML操作数据的临时日志文件大小的上限
+  * 每个表索引的创建和表的online DDL操作中都会各自产生一个单独的日志文件。 此日志文件保存在DDL操作期间对表的update，delete，insert操作的数据。临时日志文件在需要时可以通过配置参数innodb_sort_buffer_size的值进行扩展，直到innodb_online_alter_log_max_size指定的最大值。 如果临时日志文件超过innodb_online_alter_log_max_size参数指定的最大大小，则ALTER TABLE操作将返回失败，并且在ALTER TABLE操作期间所有未提交的并发DML操作的数据都将被回滚。因此，如果确定在DDL期间有比较大量的DML，可以对应调整该参数的值，但要注意，加到该参数的值也延长了DDL操作结束时应用这些DML的时间，在应用这些DML时表会被锁定
+  * 全局变量，动态变量，默认值为134217728字节（128M），整型值，取值范围为：65536~2**64-1
+
+##### [1.6.68. innodb_tmpdir='/path/'](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_tmpdir)
 ##### 1.6.69. innodb_change_buffer_max_size=25
+* 控制在buffer pool size中用于change buffer的内存比例，如果你DML操作频繁而select少，那么你可能需要调整这个比例值以优化IO操作
+  * 全局变量，动态变量，整型值，默认值为25，取值范围0~50
+
 ##### 1.6.70. innodb_log_buffer_size=128M
+* InnoDB redo log日志文件的缓冲区大小（以字节为单位）。在引入32k和64k innodb_page_size值，默认值从8MB更改为16MB。 较大的日志缓冲区可以使大型事务运行时缓存更多的日志内容，而不是必须在事务提交之前将日志内容写入磁盘。 因此，如果您有更新，插入或删除操作多行的事务，使用较大的日志缓冲区可以节省更多的磁盘I/O
+  * 全局变量，只读变量，整型值，取值范围：5.7.5之前版本为262144~4294967295字节，默认值为8388608（8M），5.7.6之后的版本为1048576~4294967295字节，默认为16777216（16M）
 
 #### 1.7. 复制设置
-##### 1.7.1. master_info_repository = TABLE
-##### 1.7.2. sync_master_info=10000
+##### [1.7.1. master_info_repository = TABLE](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/master_info_repository)
+##### [1.7.2. sync_master_info=10000](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sync_master_info)
 ##### 1.7.3. sync_relay_log=10000
+* 控制IO线程读取主库binlog往relay log中写了多少个events的时候就调用fdatasync()把binlog数据同步到relay log磁盘文件中，如果设置为0，则表示等到操作系统刷新到磁盘。
+ * 全局变量，动态变量，默认值为10000，整型值，如果relay_log_recovery参数没有开启的话，则建议设置为1来保证IO线程读取的主库binlog数据能实时存盘到relay log文件中，以保证主从复制的正常运行。
 ##### 1.7.4. relay_log_info_repository = TABLE
 ##### 1.7.5. sync_relay_log_info=10000
 ##### 1.7.6. relay_log_recovery = 1
