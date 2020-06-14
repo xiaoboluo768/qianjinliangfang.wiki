@@ -8,4 +8,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[Locked_connects](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/Locked_connects) | 下一篇：[附录D explain 执行计划详解目录](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/%E9%99%84%E5%BD%95D-explain-%E6%89%A7%E8%A1%8C%E8%AE%A1%E5%88%92%E8%AF%A6%E8%A7%A3)
