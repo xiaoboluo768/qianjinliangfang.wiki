@@ -5,4 +5,6 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[performance_schema_events_waits_history_long_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_events_waits_history_long_size) | 
+
+下一篇：[performance_schema_hosts_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/performance_schema_hosts_size)
