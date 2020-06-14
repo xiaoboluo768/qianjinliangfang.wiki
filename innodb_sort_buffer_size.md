@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_max_dirty_pages_pct_lwm](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_max_dirty_pages_pct_lwm) | 下一篇：[innodb_support_xa](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_support_xa)
