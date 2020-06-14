@@ -7,4 +7,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[log_syslog_tag](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/log_syslog_tag) | 下一篇：[log_error_verbosity](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/log_error_verbosity)
