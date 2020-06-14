@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[show_compatibility_56](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/show_compatibility_56) | 下一篇：[sql_slave_skip_counter](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sql_slave_skip_counter)
