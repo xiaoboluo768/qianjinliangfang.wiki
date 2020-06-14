@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[join_buffer_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/join_buffer_size) | 下一篇：[slow_query_log](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slow_query_log)
