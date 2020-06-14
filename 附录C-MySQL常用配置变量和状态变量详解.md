@@ -409,30 +409,87 @@
 ##### 1.6.21. innodb_doublewrite=ON
 * 控制Innodb双写缓冲的开关的变量，因为双写缓冲是对连续磁盘空间的顺序写，因此开启双写缓冲对性能的影响不太大（但刷数据的流量会增加一半），对于要求高性能，又能容忍极端情况下可以丢失少量数据的应用，可以在配置文件中增加innodb_doublewrite=0来关闭双写缓冲
  * 全局变量，只读变量，默认值为ON，布尔型值
-##### 1.6.22. innodb_fast_shutdown=1
-##### 1.6.23. innodb_flush_log_at_trx_commit=1
-##### 1.6.24. innodb_force_recovery=0
+
+##### [1.6.22. innodb_fast_shutdown=1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_fast_shutdown)
+##### [1.6.23. innodb_flush_log_at_trx_commit=1](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_flush_log_at_trx_commit)
+##### [1.6.24. innodb_force_recovery=0](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_force_recovery)
 ##### 1.6.25. innodb_lock_wait_timeout=50
-##### 1.6.26. innodb_locks_unsafe_for_binlog=OFF
+* innodb事务请求行锁的超时时间限制参数
+  * 全局，会话，动态变量（修改需要super权限），默认值为50，代表50S，最小值为1，整型值。当发生锁等待超时时，mysql数据库会抛出一个1205的错误。
+  * 超时回滚时，如果innodb_rollback_on_timeout参数设置为OFF，则被回滚的事务不会回滚数据（除非你断开连接或者手动执行rollback语句），如果innodb_rollback_on_timeout参数设置为ON，则会在超时回滚时把整个事务的数据一起回滚掉
+  * innodb_lock_wait_timeout仅适用于InnoDB行锁。 MySQL表锁在InnoDB中不会发生，并且此超时不适用于等待表锁
+  * 锁等待超时值不适用于死锁，因为InnoDB会立即检测到它们并回滚其中一个死锁事务
+
+
+##### [1.6.26. innodb_locks_unsafe_for_binlog=OFF](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_locks_unsafe_for_binlog)
 ##### 1.6.27. innodb_max_dirty_pages_pct=50
-##### 1.6.28. innodb_max_dirty_pages_pct_lwm=0
+* 设置buffer pool中的最大脏页比例，innodb会尝试刷新脏页，以使得buffer pool中的脏页比例不高于这个比例
+  * innodb_max_dirty_pages_pct设置只是建立了刷新活动的目标。 但它不影响刷新的速率。 有关管理刷新速率的信息，请参见第14.6.3.5节“配置InnoDB缓冲池刷新”。
+  * 全局变量，动态变量，默认值为75表示75%，最小值为0，最大值为99，numeric类型
+
+##### [1.6.28. innodb_max_dirty_pages_pct_lwm=0](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_max_dirty_pages_pct_lwm)
 ##### 1.6.29. innodb_rollback_on_timeout=ON
+* 用来设置是否在等待超时后对进行中的事务进行回滚操作（只读变量），默认是OFF，代表不回滚。
+  * 全局变量，只读变量，布尔型，默认值为OFF
+  * 注意：要牢记，在默认情况下,innodb不会回滚超时引发的错误异常，其实innodb存储引擎大部分情况下都不会对异常进行回滚。另外，即时该参数设置为ON，使用start transaction;和begin;语句显式开启的事务，也不会受该参数的影响，显式开启的事务必须使用commit和rollback语句显式地提交和回滚。
+
 ##### 1.6.30. innodb_sort_buffer_size=1048576
-##### 1.6.31. innodb_support_xa=ON
+* 用于控制innodb表在创建索引索引期间对数据排序的排序缓冲区的大小（指定的大小定义了读入内存进行内部排序，然后写入磁盘的数据量，这个过程被称为“运行”。在合并阶段期间，读入并合并指定大小的缓冲数据大小。设置越大，运行和合并的操作就越少）
+  * 此排序区域仅用于在创建索引期间进行合并排序，而不是在以后的索引维护操作期间使用。索引创建完成时释放缓冲区
+  * 此选项的值还控制在online DDL操作期间，同时并发产生的DML操作记录日志的临时日志文件大小
+  * 全局变量，只读变量，5.6.5版本默认值为1M，最大值为64M。5.6.4版本开始支持，在这个版本之前这个buffer的大小被硬编码为1M大小
+
+##### [1.6.31. innodb_support_xa=ON](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_support_xa)
 ##### 1.6.32. innodb_buffer_pool_dump_now=OFF
+* 立即记录缓存在InnoDB缓冲池中的页面到datadir下的ib_buffer_pool文件中。 通常与innodb_buffer_pool load_now结合使用
+  * 全局变量，动态变量，布尔型值，默认值为OFF
+
 ##### 1.6.33. innodb_buffer_pool_dump_pct=25
+* 指定要读取并转储的每个缓冲池最近使用的页面的百分比。例如，如果有4个缓冲池，每个缓冲池有100页，innodb_buffer_pool_dump_pct设置为25，则每个缓冲池中最近使用的25个页面将被转储。
+  * 全局变量，动态变量，整型值，5.7.2版本引入，5.7.6及其之前的版本默认值为100，5.7.7及其之后的版本默认为25，取值范围为：1~100，单位是百分比
+
 ##### 1.6.34. innodb_buffer_pool_filename=ib_buffer_pool
+* 保存由innodb_buffer_pool_dump_at_shutdown或innodb_buffer_pool_dump_now参数触发的导出buffer pool时生成的表空间ID和页面ID列表的文件的名称。 表空间ID和页面ID以格式"space，page_id"代表一个页为一行保存。 默认情况下，文件名为ib_buffer_pool，位于InnoDB数据目录中。 
+  * 全局变量，动态变量，file name类型，默认值为ib_buffer_pool，可以使用SET语句在运行时指定文件名：SET GLOBAL innodb_buffer_pool_filename ='file_name'; 您还可以在启动时，指定启动选项或MySQL配置文件中指定文件名。 如果是在启动时使用启动选项指定文件名，则该文件必须事先存在，否则InnoDB将返回提示没有这样的文件或目录的启动错误。
+
 ##### 1.6.35. innodb_buffer_pool_load_at_startup=ON
+* 在MySQL服务器启动时，InnoDB缓冲池通过加载之前停止mysql时保存的buffer pool中的热点数据页面列表文件ib_buffer_pool，以尽快恢复mysql的最佳查询性能，通常与innodb_buffer_pool_dump_at_shutdown组合使用（停止时需要先使用这个参数导出buffer pool中的页列表生成ib_buffer_pool文件）
+  * 全局变量，只读变量，布尔型值，5.6.x、5.7.6及其之前的的版本默认为OFF，5.7.7及其之后的版本默认为ON
+
 ##### 1.6.36. innodb_buffer_pool_load_now=OFF
+* 立即载入datadir下的ib_buffer_pool文件中的页面到缓冲池中，将热点数据页立即加载到buffer pool中，以迅速恢复数据库的最佳性能
+  * 全局变量，动态变量，布尔型值，默认值为OFF
+
 ##### 1.6.37. innodb_buffer_pool_load_abort=OFF
+* 中断由innodb_buffer_pool_load_at_startup或innodb_buffer_pool_load_now触发的加载InnoDB缓冲池内容（ib_buffer_pool文件）的恢复过程
+  * 全局变量，动态变量，布尔型值，默认值为OFF
+
 ##### 1.6.38. innodb_print_all_deadlocks=OFF
+* 设置是否将死锁信息记录到错误日志中。默认情况下，死锁信息只能通过show engine innodb status语句查看，且该语句中只记录了最后一次死锁信息，如果后续再发生死锁，前一次的死锁信息将被覆盖。
+  * 全局，动态变量，布尔型，默认值为OFF，5.6.2中引入
+  * 注意：生产环境不建议一直打开，否则错误日志将变得越来越大。建议只在需要排查死锁问题的时候动态打开，问题排查之后关闭。
+
 ##### 1.6.39. innodb_status_output=OFF
+* 启用或禁用标准InnoDB monitor的周期性输出。 与innodb_status_output_locks组合使用以启用或禁用InnoDB Lock Monitor的周期性输出。
+  * 对应着创建innodb_monitor表的功能，该功能已经不建议使用，在5.7.x版本中已废弃。
+  * 开启与关闭该参数需要有process权限。
+  * 全局，动态变量，布尔型，默认值为OFF，5.6.16版本引入
+  * 注意：生产环境不建议一直打开，否则错误日志将变得越来越大。建议只在需要排查相关问题的时候动态打开，问题排查之后关闭。
+
 ##### 1.6.40. innodb_status_output_locks=OFF
-##### 1.6.41. innodb_table_locks=ON
-##### 1.6.42. innodb_strict_mode=ON
-##### 1.6.43. innodb_undo_log_truncate=OFF
+* 启用或禁用InnoDB Lock Monitor。 启用后，InnoDB Lock Monitor将在SHOW ENGINE INNODB STATUS输出中打印有关lock的其他信息，并将定期输出打印到MySQL错误日志中。 InnoDB Lock Monitor的定期输出将合并到标准InnoDB Monitor中输出作为其中的一部分打印出来。 因此，必须启用标准InnoDB Monitor才能使InnoDB Lock Monitor定期向MySQL错误日志打印数据
+  * 该功能对应着创建innodb_lock_monitor表的功能，该功能已经不建议使用，在5.7.x版本中已废弃。
+  * 全局，动态变量，布尔型，默认值为OFF，5.6.16版本引入
+  * 注意：生产环境不建议一直打开，否则错误日志将变得越来越大。建议只在需要排查锁问题的时候动态打开，问题排查之后关闭。
+
+##### [1.6.41. innodb_table_locks=ON](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_table_locks)
+##### [1.6.42. innodb_strict_mode=ON](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_strict_mode)
+##### [1.6.43. innodb_undo_log_truncate=OFF](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_undo_log_truncate)
 ##### 1.6.44. innodb_undo_directory=./
-##### 1.6.45. innodb_undo_logs=128
+* 设置独立与系统表空间的undo logs文件存放路径，如果设置为相对路径，通常用于将undo日志放在不同的存储设备上。 需要与innodb_undo_logs和innodb_undo_tablespaces一起使用才生效。
+  * 全局变量，只读变量，directory name类型，5.6.3引入，5.6.x版本中默认值为 . 号，代表datadir目录，5.7.7及其之前的5.7.x版本也默认为 . 号，5.7.8及其之后的版本中没有默认值（它为NULL，但是show variables出来是一个./值）。 如果未指定路径，则在datadir定义的MySQL数据目录中创建undo表空间
+
+##### [1.6.45. innodb_undo_logs=128](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_undo_logs)
 ##### 1.6.46. innodb_undo_tablespaces=0
 ##### 1.6.47. innodb_stats_method=nulls_equal
 ##### 1.6.48. innodb_stats_auto_recalc=ON
