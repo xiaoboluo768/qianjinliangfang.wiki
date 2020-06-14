@@ -11,4 +11,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[lower_case_table_names](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/lower_case_table_names) | 下一篇：[disabled_storage_engines](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/disabled_storage_engines)
