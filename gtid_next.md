@@ -10,4 +10,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[relay_log](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/relay_log) | 下一篇：[slave_load_tmpdir](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_load_tmpdir)
