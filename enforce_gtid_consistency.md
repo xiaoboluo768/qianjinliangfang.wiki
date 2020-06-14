@@ -8,4 +8,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[gtid_mode](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/gtid_mode) | 下一篇：[binlog_format](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_format)
