@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_change_buffering](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_change_buffering) | 下一篇：[innodb_max_purge_lag](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_max_purge_lag)
