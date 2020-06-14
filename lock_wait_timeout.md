@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[tmpdir](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/tmpdir) | 下一篇：[table_open_cache](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/table_open_cache)
