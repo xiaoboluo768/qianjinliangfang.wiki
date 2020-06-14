@@ -7,4 +7,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[sql_safe_updates](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sql_safe_updates) | 下一篇：[sql_mode](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sql_mode)
