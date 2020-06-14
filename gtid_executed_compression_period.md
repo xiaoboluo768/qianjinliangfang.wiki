@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[gtid_executed](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/gtid_executed) | 下一篇：[binlog_order_commits](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_order_commits)
