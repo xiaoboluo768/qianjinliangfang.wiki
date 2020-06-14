@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[binlog_format](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/binlog_format) | 下一篇：[slave_parallel_workers](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_parallel_workers)
