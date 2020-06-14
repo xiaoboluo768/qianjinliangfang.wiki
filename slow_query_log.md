@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[thread_cache_size](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/thread_cache_size) | 下一篇：[long_query_time](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/long_query_time)
