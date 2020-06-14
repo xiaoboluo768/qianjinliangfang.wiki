@@ -6,4 +6,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[innodb_max_purge_lag](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_max_purge_lag) | 下一篇：[innodb_read_only](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/innodb_read_only)
