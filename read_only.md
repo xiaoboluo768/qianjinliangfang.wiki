@@ -14,4 +14,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[sql_mode](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/sql_mode) | 下一篇：[max_user_connections](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/max_user_connections)
