@@ -5,4 +5,4 @@
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[secure_file_priv](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/secure_file_priv) | 下一篇：[slave_exec_mode](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/slave_exec_mode)
