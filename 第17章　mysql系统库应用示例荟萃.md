@@ -198,3 +198,5 @@ mysql> select * from mysql.slow_log;
 ......
 15 rows in set (0.00 sec)
 ```
+
+* 温馨提示：关于mysql schema库更详细的内容，可参阅微信公众号“沃趣技术”。或详见开源文档：[mysql schema详解](https://github.com/xiaoboluo768/mysql-system-schema/wiki/mysql-schema%E8%AF%A6%E8%A7%A3)
