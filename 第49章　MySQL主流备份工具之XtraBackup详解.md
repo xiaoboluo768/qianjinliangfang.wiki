@@ -436,3 +436,7 @@ mysql> show slave status\G
 [root@localhost recovery]#  killall mysqld
 [root@localhost recovery]# mysqld_safe --defaults-file=/home/mysql/conf/my1.cnf  --user\ =mysql &
 ```
+
+------
+
+上一篇：[]() | 下一篇：[]()
