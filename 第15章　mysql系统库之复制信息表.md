@@ -34,4 +34,4 @@ mysql> SELECT * FROM performance_schema.threads WHERE NAME LIKE '%gtid%'\G
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第14章　mysql系统库之统计信息表](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC14%E7%AB%A0%E3%80%80mysql%E7%B3%BB%E7%BB%9F%E5%BA%93%E4%B9%8B%E7%BB%9F%E8%AE%A1%E4%BF%A1%E6%81%AF%E8%A1%A8) | 下一篇：[第16章　mysql系统库之日志记录表](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC16%E7%AB%A0%E3%80%80mysql%E7%B3%BB%E7%BB%9F%E5%BA%93%E4%B9%8B%E6%97%A5%E5%BF%97%E8%AE%B0%E5%BD%95%E8%A1%A8)
