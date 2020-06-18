@@ -82,3 +82,7 @@ innotop Ver 1.11.4
 [root@localhost innotop-master]# innotop -uroot -ppassword
 ......
 ```
+
+------
+
+上一篇：[]() | 下一篇：[]()
