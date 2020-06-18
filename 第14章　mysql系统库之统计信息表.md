@@ -50,4 +50,4 @@ mysql> SELECT SUM(stat_value) pages, index_name, SUM(stat_value)*@@innodb_page_s
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第13章　mysql系统库之访问权限控制系统](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC13%E7%AB%A0%E3%80%80mysql%E7%B3%BB%E7%BB%9F%E5%BA%93%E4%B9%8B%E8%AE%BF%E9%97%AE%E6%9D%83%E9%99%90%E6%8E%A7%E5%88%B6%E7%B3%BB%E7%BB%9F) | 下一篇：[第15章　mysql系统库之复制信息表](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC15%E7%AB%A0%E3%80%80mysql%E7%B3%BB%E7%BB%9F%E5%BA%93%E4%B9%8B%E5%A4%8D%E5%88%B6%E4%BF%A1%E6%81%AF%E8%A1%A8)
