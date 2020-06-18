@@ -1,3 +1,13 @@
+### 49.2
+* 图 49-1
+![图 49-1](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2049-1.jpg)
+* 图 49-3
+![图 49-3](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2049-3.jpg)
+* 图 49-4
+![图 49-4](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2049-4.jpg)
+* 图 49-5
+![图 49-5](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2049-5.jpg)
+
 ### 49.3　命令行选项
 ```	
 # 该解密命令可以同时解密一个目录下的所有加密文件，解密之后删除加密文件，当然也可以不删除
