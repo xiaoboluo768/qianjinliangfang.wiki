@@ -354,4 +354,4 @@ Empty set (0.00 sec)
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第50章　MySQL主流备份工具之mydumper详解](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC50%E7%AB%A0%E3%80%80MySQL%E4%B8%BB%E6%B5%81%E5%A4%87%E4%BB%BD%E5%B7%A5%E5%85%B7%E4%B9%8Bmydumper%E8%AF%A6%E8%A7%A3) | 下一篇：[附录A 线程状态信息详解目录](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E9%99%84%E5%BD%95A-%E7%BA%BF%E7%A8%8B%E7%8A%B6%E6%80%81%E4%BF%A1%E6%81%AF%E8%AF%A6%E8%A7%A3)
