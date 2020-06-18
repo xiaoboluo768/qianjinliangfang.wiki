@@ -68,4 +68,4 @@ mysql> select name,type,thread_id, processlist_id from performance_schema.thread
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第2章　MySQL常用的两种升级方法](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC2%E7%AB%A0%E3%80%80MySQL%E5%B8%B8%E7%94%A8%E7%9A%84%E4%B8%A4%E7%A7%8D%E5%8D%87%E7%BA%A7%E6%96%B9%E6%B3%95) | 下一篇：[第4章　performance_schema初相识](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC4%E7%AB%A0%E3%80%80performance_schema%E5%88%9D%E7%9B%B8%E8%AF%86)
