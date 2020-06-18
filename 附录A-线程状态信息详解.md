@@ -48,4 +48,4 @@ Command: Query
 
 ------
 
-上一篇：[千金良方附录根目录](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki) | 下一篇：[线程的Command值](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/%E7%BA%BF%E7%A8%8B%E7%9A%84Command%E5%80%BC)
+上一篇：[第51章　MySQL主流闪回工具详解](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC51%E7%AB%A0%E3%80%80MySQL%E4%B8%BB%E6%B5%81%E9%97%AA%E5%9B%9E%E5%B7%A5%E5%85%B7%E8%AF%A6%E8%A7%A3) | 下一篇：[线程的Command值](https://github.com/xiaoboluo768/qianjinliangfang-The-appendix/wiki/%E7%BA%BF%E7%A8%8B%E7%9A%84Command%E5%80%BC)
