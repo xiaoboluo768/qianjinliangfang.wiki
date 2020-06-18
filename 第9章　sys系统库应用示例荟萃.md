@@ -232,4 +232,4 @@ WHERE SUM_CREATED_TMP_TABLES > 0
 ORDER BY SUM_CREATED_TMP_DISK_TABLES DESC, SUM_CREATED_TMP_TABLES DESC;
 ```
 
-* 温馨提示：关于sys系统库更详细的内容，可参阅微信公众号“沃趣技术”，其中我们用15个章节对其进行了全方位的介绍。
+* 温馨提示：关于sys系统库更详细的内容，可参阅微信公众号“沃趣技术”，其中我们用15个章节对其进行了全方位的介绍。或详见开源文档：[sys schema详解](https://github.com/xiaoboluo768/mysql-system-schema/wiki/sys-schema%E8%AF%A6%E8%A7%A3)
