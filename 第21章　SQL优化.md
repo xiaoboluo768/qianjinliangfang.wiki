@@ -108,4 +108,4 @@ if buffer is not empty {
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第20章　InnoDB锁](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC20%E7%AB%A0%E3%80%80InnoDB%E9%94%81) | 下一篇：[第26章　SQL语句执行慢真假难辨](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC26%E7%AB%A0%E3%80%80SQL%E8%AF%AD%E5%8F%A5%E6%89%A7%E8%A1%8C%E6%85%A2%E7%9C%9F%E5%81%87%E9%9A%BE%E8%BE%A8)
