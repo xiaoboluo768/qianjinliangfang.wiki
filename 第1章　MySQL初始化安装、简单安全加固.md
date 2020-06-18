@@ -494,4 +494,4 @@ innodb_page_cleaners=4
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[书中代码段以及高清大图目录](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E4%B9%A6%E4%B8%AD%E4%BB%A3%E7%A0%81%E6%AE%B5%E4%BB%A5%E5%8F%8A%E9%AB%98%E6%B8%85%E5%A4%A7%E5%9B%BE%E7%9B%AE%E5%BD%95) | 下一篇：[第2章　MySQL常用的两种升级方法](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC2%E7%AB%A0%E3%80%80MySQL%E5%B8%B8%E7%94%A8%E7%9A%84%E4%B8%A4%E7%A7%8D%E5%8D%87%E7%BA%A7%E6%96%B9%E6%B3%95)
