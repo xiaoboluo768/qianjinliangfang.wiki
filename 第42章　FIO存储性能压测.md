@@ -141,4 +141,4 @@ numjobs=64
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第41章　系统负载常用查看命令详解](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC41%E7%AB%A0%E3%80%80%E7%B3%BB%E7%BB%9F%E8%B4%9F%E8%BD%BD%E5%B8%B8%E7%94%A8%E6%9F%A5%E7%9C%8B%E5%91%BD%E4%BB%A4%E8%AF%A6%E8%A7%A3) | 下一篇：[第43章　HammerDB在线事务处理测试](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC43%E7%AB%A0%E3%80%80HammerDB%E5%9C%A8%E7%BA%BF%E4%BA%8B%E5%8A%A1%E5%A4%84%E7%90%86%E6%B5%8B%E8%AF%95)
