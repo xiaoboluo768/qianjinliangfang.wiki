@@ -218,3 +218,7 @@ drwx------ 2 root root     6 Jun  1 00:40 1
 [root@localhost mydumper]# du -sh 0
 3.4G    0
 ```
+
+------
+
+上一篇：[]() | 下一篇：[]()
