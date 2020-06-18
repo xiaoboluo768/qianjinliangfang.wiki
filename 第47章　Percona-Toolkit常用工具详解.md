@@ -332,4 +332,6 @@ Warning (Code 1831): Duplicate index 'i_k' defined on the table 'sbtest.sbtest1'
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第46章　利用Prometheus Grafana 搭建炫酷的MySQL监控平台](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC46%E7%AB%A0%E3%80%80%E5%88%A9%E7%94%A8Prometheus-Grafana-%E6%90%AD%E5%BB%BA%E7%82%AB%E9%85%B7%E7%9A%84MySQL%E7%9B%91%E6%8E%A7%E5%B9%B3%E5%8F%B0) | 
+
+下一篇：[第48章　MySQL主流备份工具之mysqldump详解](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC48%E7%AB%A0%E3%80%80MySQL%E4%B8%BB%E6%B5%81%E5%A4%87%E4%BB%BD%E5%B7%A5%E5%85%B7%E4%B9%8Bmysqldump%E8%AF%A6%E8%A7%A3)
