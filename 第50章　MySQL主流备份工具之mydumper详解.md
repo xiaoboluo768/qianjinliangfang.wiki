@@ -221,4 +221,4 @@ drwx------ 2 root root     6 Jun  1 00:40 1
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第49章　MySQL主流备份工具之XtraBackup详解](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC49%E7%AB%A0%E3%80%80MySQL%E4%B8%BB%E6%B5%81%E5%A4%87%E4%BB%BD%E5%B7%A5%E5%85%B7%E4%B9%8BXtraBackup%E8%AF%A6%E8%A7%A3) | 下一篇：[第51章　MySQL主流闪回工具详解](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC51%E7%AB%A0%E3%80%80MySQL%E4%B8%BB%E6%B5%81%E9%97%AA%E5%9B%9E%E5%B7%A5%E5%85%B7%E8%AF%A6%E8%A7%A3)
