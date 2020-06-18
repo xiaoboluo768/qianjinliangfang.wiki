@@ -80,4 +80,4 @@ OR routine privileges
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第12章　mysql系统库之权限系统表](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC12%E7%AB%A0%E3%80%80mysql%E7%B3%BB%E7%BB%9F%E5%BA%93%E4%B9%8B%E6%9D%83%E9%99%90%E7%B3%BB%E7%BB%9F%E8%A1%A8) | 下一篇：[第14章　mysql系统库之统计信息表](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC14%E7%AB%A0%E3%80%80mysql%E7%B3%BB%E7%BB%9F%E5%BA%93%E4%B9%8B%E7%BB%9F%E8%AE%A1%E4%BF%A1%E6%81%AF%E8%A1%A8)
