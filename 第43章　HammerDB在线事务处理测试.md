@@ -158,4 +158,4 @@ mysql> show processlist;
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第42章　FIO存储性能压测](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC42%E7%AB%A0%E3%80%80FIO%E5%AD%98%E5%82%A8%E6%80%A7%E8%83%BD%E5%8E%8B%E6%B5%8B) | 下一篇：[第44章　sysbench数据库压测工具](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC44%E7%AB%A0%E3%80%80sysbench%E6%95%B0%E6%8D%AE%E5%BA%93%E5%8E%8B%E6%B5%8B%E5%B7%A5%E5%85%B7)
