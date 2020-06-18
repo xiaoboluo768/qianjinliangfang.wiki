@@ -33,3 +33,7 @@ and port 3306
 [root@localhost ~]# pt-query-digest --type tcpdump /tmp/server_3306.txt
 ......
 ```
+
+------
+
+上一篇：[]() | 下一篇：[]()
