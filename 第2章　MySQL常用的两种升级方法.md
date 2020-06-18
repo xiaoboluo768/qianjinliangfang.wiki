@@ -357,4 +357,4 @@ ERROR 1171 (42000): All parts of a PRIMARY KEY must be NOT NULL; if you need NUL
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第1章　MySQL初始化安装、简单安全加固](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC1%E7%AB%A0%E3%80%80MySQL%E5%88%9D%E5%A7%8B%E5%8C%96%E5%AE%89%E8%A3%85%E3%80%81%E7%AE%80%E5%8D%95%E5%AE%89%E5%85%A8%E5%8A%A0%E5%9B%BA) | 下一篇：[第3章　MySQL体系结构](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC3%E7%AB%A0%E3%80%80MySQL%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84)
