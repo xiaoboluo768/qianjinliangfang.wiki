@@ -119,4 +119,4 @@ $ sysbench --test=test.lua cleanup # calls cleanup()
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第43章　HammerDB在线事务处理测试](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC43%E7%AB%A0%E3%80%80HammerDB%E5%9C%A8%E7%BA%BF%E4%BA%8B%E5%8A%A1%E5%A4%84%E7%90%86%E6%B5%8B%E8%AF%95) | 下一篇：[第45章　mysqladmin和innotop工具详解](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC45%E7%AB%A0%E3%80%80mysqladmin%E5%92%8Cinnotop%E5%B7%A5%E5%85%B7%E8%AF%A6%E8%A7%A3)
