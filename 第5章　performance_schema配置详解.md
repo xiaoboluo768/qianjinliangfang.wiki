@@ -187,3 +187,7 @@ Rows matched: 2  Changed: 2  Warnings: 0
 update ... where PROCESSLIST_ID!=connection_id() or PROCESSLIST_ID is NULL;
 提示：关于文中提到的参数的详细解释，可参考本书下载资源中的“附录C”。
 ```
+
+------
+
+上一篇：[]() | 下一篇：[]()
