@@ -313,4 +313,4 @@ mysql> select ENGINE_LOCK_ID, ENGINE_TRANSACTION_ID , THREAD_ID, OBJECT_SCHEMA, 
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第19章　事务概念基础](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC19%E7%AB%A0%E3%80%80%E4%BA%8B%E5%8A%A1%E6%A6%82%E5%BF%B5%E5%9F%BA%E7%A1%80) | 下一篇：[第21章　SQL优化](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC21%E7%AB%A0%E3%80%80SQL%E4%BC%98%E5%8C%96)
