@@ -65,3 +65,7 @@ mysql> select name,type,thread_id, processlist_id from performance_schema.thread
 ......
 9 rows in set (0.00 sec)
 ```
+
+------
+
+上一篇：[]() | 下一篇：[]()
