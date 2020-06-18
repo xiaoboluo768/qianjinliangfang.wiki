@@ -95,4 +95,4 @@ mysql> SELECT * FROM file_instances limit 20;
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第3章　MySQL体系结构](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC3%E7%AB%A0%E3%80%80MySQL%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84) | 下一篇：[第5章　performance_schema配置详解](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC5%E7%AB%A0%E3%80%80performance_schema%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3)
