@@ -351,3 +351,7 @@ mysql> select * from test_flashback where xid=3;
 mysql> select * from test_flashback where xid=33;
 Empty set (0.00 sec)
 ```
+
+------
+
+上一篇：[]() | 下一篇：[]()
