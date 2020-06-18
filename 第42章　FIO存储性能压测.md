@@ -138,3 +138,7 @@ numjobs=64
 [root@localhost~]# fio -readonly -rw=randread -bs=4k -runtime=60 -iodepth 1 –filename\ /data/voting.7g -ioengine libaio -direct=1 -name iops_randread
 ......
 ```
+
+------
+
+上一篇：[]() | 下一篇：[]()
