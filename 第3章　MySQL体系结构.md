@@ -1,6 +1,6 @@
 ### 3.1　快速安装MySQL
 ```
-wget https://cdn.mysql.com//Downloads/MySQL-5.7/mysql-5.7.20-linux-glibc2.12-x86_64.tar.gz
+[root@localhost ~]# wget https://cdn.mysql.com//Downloads/MySQL-5.7/mysql-5.7.20-linux-glibc2.12-x86_64.tar.gz
 
 [root@localhost ~]# mkdir -p /home/mysql/program
 [root@localhost ~]# tar xf /soft_resource/mysql-percona-mariadb/\
