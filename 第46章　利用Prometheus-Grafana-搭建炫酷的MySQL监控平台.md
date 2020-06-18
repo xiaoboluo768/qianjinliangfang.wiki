@@ -1,3 +1,6 @@
+* 图 46-2
+![图 46-2](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2046-2.png)
+
 #### 46.1.2　解压缩程序包
 ```
 [root@localhost ~]# mkdir /data
@@ -8,6 +11,9 @@
 # 如果要监控MySQL，则继续解压缩mysqld_exporter
 [root@localhost ~]# tar xf mysqld_exporter-0.10.0.linux-amd64.tar  -C /root/
 ```
+
+* 图 46-8
+![图 46-8](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2046-8.png)
 
 #### 46.1.3　启动Prometheus
 ```
@@ -123,6 +129,9 @@ TimeoutStopSec=20
 WantedBy=multi-user.target
 ```
 
+* 图 46-12
+![图 46-12](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2046-12.png)
+
 #### 46.2.4　在Grafana中导入grafana-dashboards
 ```
 [root@localhost ~]# tar xvf grafana-dashboards-1.6.1.tar.gz 
@@ -131,6 +140,17 @@ WantedBy=multi-user.target
 [root@localhost grafana-dashboards-1.6.1]# locate json |grep dashboards/
 ......
 ```
+
+* 图 46-13
+![图 46-13](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2046-13.png)
+* 图 46-14
+![图 46-14](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2046-14.png)
+* 图 46-15
+![图 46-15](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2046-15.png)
+* 图 46-17
+![图 46-17](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2046-17.png)
+* 图 46-18
+![图 46-18](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2046-18.png)
 
 #### 46.3.1　添加主机监控
 ```
@@ -180,6 +200,10 @@ WantedBy=multi-user.target
   - 10.10.30.165
   - 10.10.20.14
 ```
+
+#### 46.3.3
+* 图 46-22
+![图 46-22](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2046-22.png)
 
 ------
 
