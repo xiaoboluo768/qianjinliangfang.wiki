@@ -47,3 +47,7 @@ mysql> SELECT SUM(stat_value) pages, index_name, SUM(stat_value)*@@innodb_page_s
 ......
 3 rows in set (0.01 sec)
 ```
+
+------
+
+上一篇：[]() | 下一篇：[]()
