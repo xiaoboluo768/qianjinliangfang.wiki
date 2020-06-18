@@ -449,4 +449,4 @@ mysql> show slave status\G
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第48章　MySQL主流备份工具之mysqldump详解](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC48%E7%AB%A0%E3%80%80MySQL%E4%B8%BB%E6%B5%81%E5%A4%87%E4%BB%BD%E5%B7%A5%E5%85%B7%E4%B9%8Bmysqldump%E8%AF%A6%E8%A7%A3) | 下一篇：[第50章　MySQL主流备份工具之mydumper详解](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC50%E7%AB%A0%E3%80%80MySQL%E4%B8%BB%E6%B5%81%E5%A4%87%E4%BB%BD%E5%B7%A5%E5%85%B7%E4%B9%8Bmydumper%E8%AF%A6%E8%A7%A3)
