@@ -196,4 +196,4 @@ update ... where PROCESSLIST_ID!=connection_id() or PROCESSLIST_ID is NULL;
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第4章　performance_schema初相识](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC4%E7%AB%A0%E3%80%80performance_schema%E5%88%9D%E7%9B%B8%E8%AF%86) | 下一篇：[第6章　performance_schema应用示例荟萃](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC6%E7%AB%A0%E3%80%80performance_schema%E5%BA%94%E7%94%A8%E7%A4%BA%E4%BE%8B%E8%8D%9F%E8%90%83)
