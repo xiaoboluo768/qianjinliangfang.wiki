@@ -81,4 +81,4 @@ mysql> select t.name as db_table_name,c.name as column_name,c.pos as column_posi
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第10章　information_schema初相识](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC10%E7%AB%A0%E3%80%80information_schema%E5%88%9D%E7%9B%B8%E8%AF%86) | 下一篇：[第12章　mysql系统库之权限系统表](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC12%E7%AB%A0%E3%80%80mysql%E7%B3%BB%E7%BB%9F%E5%BA%93%E4%B9%8B%E6%9D%83%E9%99%90%E7%B3%BB%E7%BB%9F%E8%A1%A8)
