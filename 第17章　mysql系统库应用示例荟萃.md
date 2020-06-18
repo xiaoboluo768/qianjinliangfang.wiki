@@ -203,4 +203,4 @@ mysql> select * from mysql.slow_log;
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第16章　mysql系统库之日志记录表](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC16%E7%AB%A0%E3%80%80mysql%E7%B3%BB%E7%BB%9F%E5%BA%93%E4%B9%8B%E6%97%A5%E5%BF%97%E8%AE%B0%E5%BD%95%E8%A1%A8) | 下一篇：[第18章　复制技术的演进](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC18%E7%AB%A0%E3%80%80%E5%A4%8D%E5%88%B6%E6%8A%80%E6%9C%AF%E7%9A%84%E6%BC%94%E8%BF%9B)
