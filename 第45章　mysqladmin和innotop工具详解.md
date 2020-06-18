@@ -83,6 +83,11 @@ innotop Ver 1.11.4
 ......
 ```
 
+#### 45.2.4
+![图 45-9](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2045-9.png)
+![图 45-11](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2045-11.png)
+![图 45-12](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%2045-12.png)
+
 ------
 
 上一篇：[]() | 下一篇：[]()
