@@ -236,4 +236,4 @@ ORDER BY SUM_CREATED_TMP_DISK_TABLES DESC, SUM_CREATED_TMP_TABLES DESC;
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第8章　sys系统库配置表](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC8%E7%AB%A0%E3%80%80sys%E7%B3%BB%E7%BB%9F%E5%BA%93%E9%85%8D%E7%BD%AE%E8%A1%A8) | 下一篇：[第10章　information_schema初相识](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC10%E7%AB%A0%E3%80%80information_schema%E5%88%9D%E7%9B%B8%E8%AF%86)
