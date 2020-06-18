@@ -17,3 +17,7 @@ mysql> show variables where Variable_name like 'log_bin%' and Value='ON';
 
 # 注意，like与where子句可单独使用，但要同时使用时，like子句必须在where之后
 ```
+
+------
+
+上一篇：[]() | 下一篇：[]()
