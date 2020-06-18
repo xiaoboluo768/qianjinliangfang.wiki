@@ -77,3 +77,4 @@ mysql> select t.name as db_table_name,c.name as column_name,c.pos as column_posi
 * 温馨提示：
   * 关于文中提到的参数的详细解释，可参考本书下载资源中的“附录C”。
   * 关于information_schema系统库更详细的内容，可参阅微信公众号“沃趣技术”，其中我们用11个章节对其进行了全方位的介绍。
+  * 温馨提示：关于information_schema系统库更详细的内容，可参阅微信公众号“沃趣技术”。或详见开源文档：[information_schema详解](https://github.com/xiaoboluo768/mysql-system-schema/wiki/information_schema%E8%AF%A6%E8%A7%A3)
