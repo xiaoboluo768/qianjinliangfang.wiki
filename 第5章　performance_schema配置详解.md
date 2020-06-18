@@ -68,6 +68,7 @@ mysql> UPDATE setup_consumers SET ENABLED ='NO' where name like '％history％';
 ......
 ```
 
+* 图 5-2
 ![图 5-2](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%205-2.jpg)
 
 #### 5.3.4　setup_instruments表
@@ -107,6 +108,7 @@ mysql> select * from setup_instruments where name like 'wait/io/file/innodb/%';
 3 rows in set (0.00 sec)
 ```
 
+* 图 5-3
 ![图 5-3](https://github.com/xiaoboluo768/qianjinliangfang/blob/master/image/%E5%9B%BE%205-3.jpg)
 
 #### 5.3.5　setup_actors表
