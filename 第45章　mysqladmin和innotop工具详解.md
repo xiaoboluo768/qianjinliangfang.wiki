@@ -93,4 +93,6 @@ innotop Ver 1.11.4
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第44章　sysbench数据库压测工具](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC44%E7%AB%A0%E3%80%80sysbench%E6%95%B0%E6%8D%AE%E5%BA%93%E5%8E%8B%E6%B5%8B%E5%B7%A5%E5%85%B7) | 
+
+下一篇：[第46章　利用Prometheus Grafana 搭建炫酷的MySQL监控平台](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC46%E7%AB%A0%E3%80%80%E5%88%A9%E7%94%A8Prometheus-Grafana-%E6%90%AD%E5%BB%BA%E7%82%AB%E9%85%B7%E7%9A%84MySQL%E7%9B%91%E6%8E%A7%E5%B9%B3%E5%8F%B0)
