@@ -329,3 +329,7 @@ Warning (Code 1831): Duplicate index 'i_k' defined on the table 'sbtest.sbtest1'
 [root@localhost ~]# pt-sift /var/lib/pt-stalk
 ......
 ```
+
+------
+
+上一篇：[]() | 下一篇：[]()
