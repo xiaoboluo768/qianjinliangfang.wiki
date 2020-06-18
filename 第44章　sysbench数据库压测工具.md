@@ -116,3 +116,7 @@ $ sysbench --test=test.lua cleanup # calls cleanup()
 [root@localhost~]# sysbench --db-driver=mysql --time=10 --threads=4 --report-interval=1\ --mysql-host=127.0.0.1 --mysql-port=3306 --mysql-user=qbench --mysql-password=qb
 ......
 ```
+
+------
+
+上一篇：[]() | 下一篇：[]()
