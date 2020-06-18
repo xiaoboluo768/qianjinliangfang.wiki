@@ -354,3 +354,7 @@ mysql> select version();
 mysql> alter table test modify column id int(10) unsigned NULL;
 ERROR 1171 (42000): All parts of a PRIMARY KEY must be NOT NULL; if you need NULL in a key, use UNIQUE instead
 ```
+
+------
+
+上一篇：[]() | 下一篇：[]()
