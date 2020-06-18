@@ -461,4 +461,4 @@ mysql> select * from performance_schema.replication_applier_status_by_worker whe
 
 ------
 
-上一篇：[]() | 下一篇：[]()
+上一篇：[第5章　performance_schema配置详解](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC5%E7%AB%A0%E3%80%80performance_schema%E9%85%8D%E7%BD%AE%E8%AF%A6%E8%A7%A3) | 下一篇：[第7章　sys系统库初相识](https://github.com/xiaoboluo768/qianjinliangfang/wiki/%E7%AC%AC7%E7%AB%A0%E3%80%80sys%E7%B3%BB%E7%BB%9F%E5%BA%93%E5%88%9D%E7%9B%B8%E8%AF%86)
