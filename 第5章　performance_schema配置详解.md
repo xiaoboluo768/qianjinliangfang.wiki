@@ -59,7 +59,7 @@ mysql> SELECT * FROM setup_consumers;
 ......
 
 # 打开events_waits_current表的当前等待事件记录功能
-mysql> UPDATE setup_consumers SET ENABLED ='NO' WHERE NAME ='events_waits_current';
+mysql> UPDATE setup_consumers SET ENABLED ='YES' WHERE NAME ='events_waits_current';
 
 # 关闭历史事件记录功能
 mysql> UPDATE setup_consumers SET ENABLED ='NO' where name like '％history％';
